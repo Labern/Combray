@@ -22,7 +22,12 @@ let package = Package(
         ),
         .executableTarget(
             name: "Combray",
-            dependencies: ["CombrayCore"]
+            dependencies: ["CombrayCore"],
+            // The studio card — ★★★★★ × PARADOX — shown for a beat when the app opens.
+            // Resources/studio-card.html is a COPY of the one master at
+            // ~/Desktop/★★★★★/brand/studio-card.html; refresh it with scripts/sync-brand.sh
+            // rather than editing it here, or the mark starts to drift.
+            resources: [.process("Resources")]
         ),
         .testTarget(
             name: "CombrayCoreTests",
