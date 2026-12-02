@@ -2,7 +2,7 @@
 
 *One bite of the madeleine brings it all back.*
 
-**Version: 0.15.3** · **[combray — the website](https://labern.github.io/Combray/)**
+**Version: 0.16.0** · **[combray — the website](https://labern.github.io/Combray/)**
 
 A personal **macOS** app that rescues **near-illegible handwritten letters** into a searchable,
 browsable archive. Photograph a letter with your iPhone, and **Claude** transcribes it — then stores
@@ -13,15 +13,11 @@ by people and year, searchable in full text.
 
 ## Download
 
-### Installer (.pkg)
+### Download (.dmg)
 
-Download the latest **[Combray.pkg](https://github.com/Labern/Combray/releases/latest/download/Combray.pkg)**
-and open it. It installs **Combray** into your **Applications** folder (so it shows up in Spotlight,
-Launchpad, and the Applications window).
-
-> Combray isn't notarized yet, so the **first** time you open it, right-click **Combray** in
-> Applications → **Open** (or run `xattr -dr com.apple.quarantine /Applications/Combray.app`).
-> After that it opens normally.
+Download the latest **[Combray.dmg](https://github.com/Labern/Combray/releases/latest/download/Combray.dmg)**,
+open it, and drag **Combray** into **Applications**. It's signed with an Apple Developer ID and
+notarized by Apple, so it opens like any other Mac app — no warnings, no right-click → Open.
 
 ### Homebrew
 

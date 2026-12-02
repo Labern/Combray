@@ -217,7 +217,8 @@ final class Updater: ObservableObject {
 
     /// Write and launch a detached script that waits for this app to exit, then installs the update:
     /// an in-place bundle swap when the app's files are writable, else (if allowed) the privileged
-    /// `.pkg` installer. Re-signs (macOS 26), strips quarantine, and optionally relaunches.
+    /// `.pkg` installer. Keeps a valid (Developer ID) signature — re-signs ad-hoc only if it's broken
+    /// (macOS 26 won't launch it otherwise) — strips quarantine, and optionally relaunches.
     private func launchInstall(appSrc: URL, pkg: URL, dest: URL, relaunch: Bool, allowPrompt: Bool) {
         guard !swapLaunched else { return }
         swapLaunched = true
@@ -230,7 +231,9 @@ final class Updater: ObservableObject {
         /usr/bin/xattr -dr com.apple.quarantine "$APPSRC" 2>/dev/null
         if [ -w "$DEST" ] && [ -w "$DEST/Contents" ]; then
           rm -rf "$DEST" && /usr/bin/ditto "$APPSRC" "$DEST"
-          /usr/bin/codesign --force --deep --sign - "$DEST" 2>/dev/null
+          # A Developer ID + notarized bundle arrives intact; re-signing it ad-hoc would void the
+          # notarization. Only a broken signature (a hand-patched dev build) gets the ad-hoc fallback.
+          /usr/bin/codesign --verify --deep --strict "$DEST" 2>/dev/null || /usr/bin/codesign --force --deep --sign - "$DEST" 2>/dev/null
         elif [ "$ALLOWPROMPT" = "1" ]; then
           /usr/bin/osascript -e "do shell script \\"/usr/sbin/installer -pkg '$PKG' -target /\\" with administrator privileges" 2>/dev/null
         fi

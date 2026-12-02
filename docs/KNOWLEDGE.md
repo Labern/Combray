@@ -501,7 +501,28 @@ folders. Settings (`ownerName`, `ownerProfile`, etc.) live in UserDefaults, not 
 - **GOTCHA:** `releases/latest/download/Combray.pkg` is **CDN-cached** (lags minutes after a new
   release) — verify against the explicit `releases/download/vX/Combray.pkg` asset URL instead.
 - Cask `url` uses `v#{version}/Combray.pkg`, so a release just needs `version` + `sha256` bumped.
-- Still **ad-hoc signed, not notarized** — README documents the first-launch right-click → Open.
+- ~~Still ad-hoc signed~~ — from **v0.16.0** Developer ID signed + notarized (section below).
+
+### Developer ID + notarization (v0.16.0+) — `scripts/release.sh`
+- **One command does the whole release:** `scripts/release.sh X.Y.Z` builds, signs with the
+  *Developer ID Application* cert (hardened runtime, `--timestamp`, **no entitlements → no sandbox**),
+  notarizes + staples the app, builds/signs/notarizes/staples `Combray.dmg`, then zips the stapled app
+  (`Combray.zip`) and pkgs it (`Combray.pkg`, signed + notarized only if a *Developer ID Installer* cert
+  exists). `--publish --notes "…"` then creates the GitHub release and rewrites the Homebrew cask.
+  Notary credentials: keychain profile `combray-notary` (`xcrun notarytool store-credentials`).
+- **The `.dmg` is the download** (README + site). **Keep shipping `.zip` AND `.pkg` forever:**
+  every updater ≤ 0.15.x requires BOTH assets or it never updates (`startDownload` guard).
+- **No data moves:** bundle id stays `com.labern.combray` (the script refuses otherwise — it keys
+  UserDefaults); no sandbox, so `~/Library/Application Support/Combray` is read exactly where it was;
+  credentials are a file, not the Keychain, so the new signature can't lock them out. The script also
+  APFS-clones the archive to `~/Library/Application Support/Combray Backups/` before each release.
+- **Updater swap no longer re-signs a valid bundle** (`codesign --verify` first; ad-hoc only as a
+  fallback for a broken signature) — an ad-hoc re-sign would void the notarization.
+- **Transition quirk:** a ≤ 0.15.x install that self-updates by *bundle swap* runs its OLD swap script,
+  which ad-hoc re-signs 0.16.0. It still runs exactly as before; the next release (swapped by the
+  0.16.0+ script) lands Developer-ID-intact. Pkg-path updates and DMG installs are intact immediately.
+- The Homebrew cask no longer has a `zap` stanza — `brew uninstall --zap` would have trashed the
+  whole archive.
 
 ### Auto-updater (v0.12.0+) — `AppUpdate.swift` (core) + `Updater.swift` / `UpdateBubble.swift` (app)
 - **Source of truth = the GitHub release tag.** `Updater.check()` GETs
