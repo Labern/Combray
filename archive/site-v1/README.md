@@ -4,4 +4,4 @@ This is the product site exactly as it was before the rewrite: `docs/index.html`
 
 - `index.html` and the `*.png` assets are the original files, unchanged. Open `index.html` locally to view it.
 - `site-desktop.png` (1440 wide) and `site-phone.png` (390 wide, 2x) are full-page renders taken at archive time.
-- The tag `site-v1` points at the commit that served this site.
+- This branch, `archive/site-v1`, is the permanent home of the snapshot; `main` is free to be rewritten.
