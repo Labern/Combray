@@ -8,7 +8,7 @@ All the icon and name exploration for the first public release, saved 4 December
 - **Subtitle:** In Search of Lost Time (22/30).
 - **Promotional text:** Read illegible letters at last. Dip the Madeleine in the tea: use Combray to unravel the past. (94/170)
 - **Keywords** (they do the search work, 100/100): `transcribe,handwriting,cursive,decipher,illegible,letters,read,genealogy,family,history,old,ocr,scan`
-- **Description** (3,979/4,000): Labern's opening (with "Its AI" and "can't read"), then every feature, written for handwritten letters, journals, diaries, genealogy and tracing family history. Ready to paste: `app-store-description.txt`.
+- **Description** (3,148/4,000): Labern's opening section (being rewritten; up to about 1,540 characters fits), then HOW IT WORKS (a technical walk-through: capture, transcription with Claude, the structured record, checking, the archive, the account), then USE CASES. Screenshots come from the next version. Ready to paste: `app-store-description.txt`.
 - **Icon shortlist:** as it was (no border), B or D. The text presentation (tile + Combray™) is the strongest part of the system.
 - **Words in one ink**, no gold; the gold is only the slash in the icon.
 
