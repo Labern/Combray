@@ -1,0 +1,39 @@
+Upload letters and transcribe the unreadable letters from the past. Unravel your family history. Reminisce about relationships lost. Remember times long since passed.
+
+Combray is a tool for Mac and iOS that allows you to take a photo of a letter and read it. Its AI transcribes everything and makes intelligent guesses where handwriting is literally illegible.
+
+It has a number of other useful features, such as guessing the sex, age and intent of the writer, and allows you to build up a chronology of relationships between the epistolary mates.
+
+At its simplest, it transcribes texts the modern human eye can’t read. At its deepest, you can weave together a past you otherwise couldn’t see.
+
+READ ANY HANDWRITTEN PAGE
+Faded ink, cramped cursive, copperplate, pencil gone grey with age, a hand nobody alive can read: Combray reads it. Love letters, letters home from the front, postcards, telegrams, a grandmother’s recipe, a great-uncle’s journal, a diary kept for fifty years. Photograph each page, or add a scan from your Mac, and the handwritten text appears as clean, searchable type.
+
+EVERY PAGE, ONE LETTER
+A letter of eight pages stays one letter: add every page, in order, and Combray reads them as a whole. Take the photos with your iPhone’s camera, or choose them from your Mac. Transcription can start the moment a letter is added.
+
+HONEST ABOUT WHAT IT CAN’T READ
+Where a word is truly lost, Combray says so. Doubtful readings are marked, each with the reason, so you always know what is certain and what is a best guess. Ask about any line and Combray proposes a correction for you to approve, or edit the transcription yourself.
+
+TRACE YOUR FAMILY HISTORY
+For genealogy, Combray turns a box of old letters into a record you can use. Each letter gets a date, with how sure that date is, the sender, the recipients, the people mentioned and the likely place it was written. Browse by person to follow one ancestor through every letter they sent or received. Browse by year to see a family’s story unfold. Search every word of every letter at once: a surname, a village, a regiment, a name you half remember.
+
+UNDERSTAND THE PEOPLE BEHIND THE INK
+Beyond the words, Combray reads the writer. It suggests who they were, how old they might have been, what they wanted from the letter, and the state of the relationship it belongs to: courtship, quarrel, grief, reconciliation. It picks out the lines worth keeping and writes a short summary of each letter, so a whole correspondence can be taken in at a glance.
+
+READ A CORRESPONDENCE AS A CONVERSATION
+Letters between two people, laid out in order as a conversation, the way you would read messages today. A courtship carried on across a war, or a friendship that lasted sixty years, becomes something you can read from start to finish in an evening.
+
+SEE THE ORIGINAL BESIDE THE TEXT
+The photograph and the transcription sit side by side. Zoom into the page to check a word for yourself. Listen to any letter read aloud.
+
+KEEP IT, SHARE IT
+Copy a transcription, export it as a Word document, or share it with the family. Back up every letter, images and text, to iCloud Drive. Your letters are kept on your own device, organised in plain folders you can always open.
+
+HOW IT WORKS
+Combray uses Claude, the AI from Anthropic, to read each page. Sign in with your Claude account, or connect an API key. Each page you add is sent to Claude to be transcribed; your archive of letters stays with you.
+
+MADE FOR
+Family historians and genealogists working through an inheritance of papers. Anyone who has found a shoebox of letters in an attic and never been able to read them. Researchers, historians and archivists transcribing handwritten documents and manuscripts. Children and grandchildren who want to hear, at last, what was said.
+
+Combray is the village in Marcel Proust’s In Search of Lost Time that a madeleine dipped in tea brings back, whole, from memory. Every letter is a madeleine. Combray helps you taste it.

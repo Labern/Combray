@@ -8,7 +8,7 @@ All the icon and name exploration for the first public release, saved 4 December
 - **Subtitle:** In Search of Lost Time (22/30).
 - **Promotional text:** Read illegible letters at last. Dip the Madeleine in the tea: use Combray to unravel the past. (94/170)
 - **Keywords** (they do the search work, 100/100): `transcribe,handwriting,cursive,decipher,illegible,letters,read,genealogy,family,history,old,ocr,scan`
-- **Description:** Labern's text, with "Its AI" for "Its neural engine" and "can't read" for "and read". See `final-plain.html`.
+- **Description** (3,979/4,000): Labern's opening (with "Its AI" and "can't read"), then every feature, written for handwritten letters, journals, diaries, genealogy and tracing family history. Ready to paste: `app-store-description.txt`.
 - **Words in one ink**, no gold; the gold is only the slash in the icon.
 
 ## Locked
