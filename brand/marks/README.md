@@ -9,6 +9,7 @@ All the icon and name exploration for the first public release, saved 4 December
 - **Promotional text:** Read illegible letters at last. Dip the Madeleine in the tea: use Combray to unravel the past. (94/170)
 - **Keywords** (they do the search work, 100/100): `transcribe,handwriting,cursive,decipher,illegible,letters,read,genealogy,family,history,old,ocr,scan`
 - **Description** (3,979/4,000): Labern's opening (with "Its AI" and "can't read"), then every feature, written for handwritten letters, journals, diaries, genealogy and tracing family history. Ready to paste: `app-store-description.txt`.
+- **Icon shortlist:** as it was (no border), B or D. The text presentation (tile + Combray™) is the strongest part of the system.
 - **Words in one ink**, no gold; the gold is only the slash in the icon.
 
 ## Locked
@@ -36,6 +37,7 @@ The solid madeleine stays in contention for the iOS icon and the small sizes. Se
 - `combray-icon-cream.svg`, `combray-icon-cream-1024.png`: the locked app icon on the macOS grid (1024 canvas, 824 plate). Concept art, not yet the production icon set.
 - `combray-glyph.svg`: the text-mark glyph, dark on cream.
 - `final.html`: the final icon beside Combray, Combray Scribe, Combray: In Search of Lost Time and Combray Scribe: In Search of Lost Time.
+- `icon-picks.html`: the icon shortlist: as it was (no border), B (lighter solid edge) and D (the text mark enlarged), each with the text presentation.
 - `border.html`: the app icon with a firm border like the text mark: solid edges (A, B), an inner frame (C), the text mark enlarged (D).
 - `final-plain.html`: the same four names in one ink (no gold), with the App Store name, subtitle, promotional text, description and keywords.
 - `picks.html`: the current picks on one page.
