@@ -10,6 +10,7 @@ All the icon and name exploration for the first public release, saved 4 December
 - **Platforms:** Mac and iOS, one icon. On iOS it is a full-bleed square (the system cuts the corners) with the madeleine about 20% larger than on the Mac plate.
 - **No colon version.** "In Search of Lost Time" is only ever the subtitle, never joined to the name.
 - **App Store:** name "Combray Scribe"; the subtitle line is a functional one (candidates in `words.html`), with In Search of Lost Time in the lockups.
+- **Keywords** (with the subtitle "Read illegible letters at last", 98/100): `transcribe,handwriting,handwritten,cursive,decipher,genealogy,family,history,old,diary,journal,ocr`. `words.html` rebuilds the list for any subtitle.
 - **Domain:** paradoxica.co.uk only, never paradoxica.uk.
 
 ## Current picks (4 December 2026)

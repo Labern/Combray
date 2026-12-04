@@ -324,6 +324,12 @@ section.group{padding-block:40px 8px}
 .subhero .p{background:#FAF5EB;color:#1E1912}.subhero .k{background:#000;color:#fff}
 .L .fn{font-family:var(--sans);font-size:clamp(14px,1.3vw,16px);opacity:.78;margin-top:8px}
 @media (max-width:900px){.ios,.subs,.subhero{grid-template-columns:1fr}}
+.kw{background:#FAF5EB;color:#1E1912;border:1px solid rgba(30,25,18,.12);border-radius:14px;padding:22px;display:grid;gap:16px}
+.kw code{font:500 14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;background:#fff;border:1px solid rgba(30,25,18,.1);border-radius:8px;padding:12px 14px;display:block}
+.kw .ct{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#2e6b34}
+.kw .chips{display:flex;flex-wrap:wrap;gap:6px}.kw .chips span{font-size:13px;border-radius:999px;padding:4px 10px;background:#EFE6D3}.kw .chips span.n{background:#1E1912;color:#FAF5EB}
+.kw h4{margin:0;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#7A5414}
+.kw ul{margin:0;padding-left:18px;font-size:14px;line-height:1.7;columns:2}@media (max-width:700px){.kw ul{columns:1}}
 .L .by{font-size:clamp(15px,1.5vw,19px);opacity:.7;margin-top:10px}
 .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .strip>div{border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
@@ -339,7 +345,8 @@ section.group{padding-block:40px 8px}
   <section class="sec"><div class="lbl">Dock, Command-Tab and App Store</div><div id="ctx"></div></section>
   <section class="sec"><div class="lbl">The madeleine, solid, flat</div><div id="solid"></div></section>
   <section class="sec"><div class="lbl">As an iOS app</div><div id="ios"></div><p class="ion">On iPhone the icon is a full-bleed square; iOS cuts the corners, so the madeleine is drawn about 20% larger. iOS 18 and later also asks for a dark and a tinted version, shown on the right.</p></section>
-  <section class="sec"><div class="lbl">A subtitle that says what it does</div><p class="ion" style="margin:0 0 16px">The App Store gives one subtitle line, 30 characters, and Apple searches it. Tap one to see it in the lockup and on the store.</p><div id="subs"></div><p style="height:40px"></p></section>
+  <section class="sec"><div class="lbl">A subtitle that says what it does</div><p class="ion" style="margin:0 0 16px">The App Store gives one subtitle line, 30 characters, and Apple searches it. Tap one to see it in the lockup and on the store.</p><div id="subs"></div></section>
+  <section class="sec"><div class="lbl">Search keywords</div><p class="ion" style="margin:0 0 16px">The App Store's hidden keyword field: 100 characters, commas, no spaces. Apple searches the name, subtitle and keywords together and combines words across them, so a word already in the name or subtitle is wasted here. The list below rebuilds itself for whichever subtitle is selected above.</p><div id="kw"></div><p style="height:40px"></p></section>
 </main>
 
 <div class="proof" id="proof" hidden></div>
@@ -887,8 +894,29 @@ function renderSubs(){
     SUBS.map((x, i) => [x, i]).filter(([x]) => x[1] === g).map(([x, i]) => { const n = x[0].length, over = n > 30;
       return `<button data-s="${i}" aria-pressed="${i === si}">${iconFlat(RS)}<div><div class="an">Combray Scribe</div><div class="as2">${x[0]}</div><div class="ct${over ? ' o' : ''}">${over ? `${n} characters · too long for the App Store subtitle` : `Subtitle ${n}/30`}</div></div></button>`; }).join('') + `</div>`).join('');
 }
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (!b) return; si = +b.dataset.s; try { localStorage.setItem('combray-sub', si); } catch (x) {} renderSubs(); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (!b) return; si = +b.dataset.s; try { localStorage.setItem('combray-sub', si); } catch (x) {} renderSubs(); renderKW(); });
 
+
+/* Keywords in priority order. Each is a single word so Apple can combine it with the name and subtitle. */
+const KW = ['transcribe','handwriting','handwritten','cursive','decipher','illegible','letters','read','genealogy','family','history','old','diary','journal','ocr','text','faded','postcard','manuscript','copperplate','transcription','heritage','archive','memories'];
+const NOT = ['ancestry','evernote','goodnotes','notability'];
+function keywords(sub){
+  const used = new Set(('combray scribe ' + sub).toLowerCase().replace(/[’']/g, '').split(/[^a-z]+/).filter(Boolean));
+  const out = [], skipped = [];
+  for (const w of KW) { if (used.has(w)) { skipped.push(w); continue; } if ([...out, w].join(',').length <= 100) out.push(w); }
+  return { out, skipped, used };
+}
+function renderKW(){
+  const sub = SUBS[si][0].length <= 30 ? SUBS[si][0] : 'Read illegible letters at last';
+  const { out, skipped } = keywords(sub), str = out.join(',');
+  const { used } = keywords(sub), have = new Set([...out, ...used]);
+  const ALLQ = ['transcribe handwriting','read cursive','old letters','decipher handwriting','handwriting to text','family history letters','read old handwriting','transcribe old letters','handwritten letters','genealogy letters','decipher old letters','cursive letters','faded letters','old diary','transcribe diary','handwriting ocr','read old journal','copperplate handwriting','family letters','illegible handwriting'];
+  const searches = ALLQ.filter(q => q.split(' ').filter(w => w !== 'to').every(w => have.has(w))).slice(0, 12);
+  document.getElementById('kw').innerHTML = `<div class="kw"><div><h4>For the subtitle “${sub}”</h4></div><code>${str}</code><div class="ct">${str.length}/100 characters · ${out.length} words</div>
+    <div class="chips">${out.map(w => `<span>${w}</span>`).join('')}${skipped.map(w => `<span class="n" title="Already in the name or subtitle">${w} · in subtitle</span>`).join('')}</div>
+    <div><h4>Searches this covers, with the name and subtitle</h4></div><ul>${searches.map(q => `<li>${q}</li>`).join('')}</ul>
+    <div><h4>Rules</h4></div><ul style="columns:1"><li>No spaces after commas; spaces cost characters.</li><li>Singular or plural, not both, unless both are searched (letters is in the subtitle).</li><li>No other companies' names (${NOT.join(', ')}): Apple rejects them.</li><li>No "app", "free" or "Mac": Apple already matches the category and price.</li><li>The keywords can change with any new build, so they can be tuned after launch from search data in App Store Connect.</li></ul></div>`;
+}
 /* Name candidates: [descriptor, why, App Store subtitle, note]. Shown with R3. */
 const NAMES = {
   'Obvious': [
@@ -967,5 +995,5 @@ if (0) document.getElementById('copy2').addEventListener('click', () => {
   try { navigator.clipboard.writeText(t).then(() => done('Copied: ' + t), () => done(t)); } catch (e) { done(t); }
 });
 document.getElementById('pdxTop').innerHTML = pdx();
-render(); renderIOS(); renderSubs();
+render(); renderIOS(); renderSubs(); renderKW();
 </script>
