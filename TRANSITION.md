@@ -14,6 +14,7 @@ This branch, `transition`, is the bridge between the legacy Combray and Combray 
 - The maker's line is the company mark, ★★★★★ × PARADOX, linking to paradoxica.co.uk, with © PARADOXICA Ltd. Labern's name is gone from it.
 - "Mac only, for now" is gone; the hero reads "For Mac · Windows next".
 - The minimum system is macOS 14, as `Package.swift` says (the site said 13).
+- **Type (owner, 4 Dec 2026): "Sans in text logo, the serif for the app itself."** The text logo is always the sans; the app's interface and reading text keep the serif.
 - Download links and the Homebrew tap still point at `Labern/Combray`. They move with v1.
 
 ## Blockers for v1, found by reading the code
