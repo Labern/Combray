@@ -14,6 +14,7 @@ All the icon and name exploration for the first public release, saved 4 December
 
 - `combray-icon-cream.svg`, `combray-icon-cream-1024.png`: the locked app icon on the macOS grid (1024 canvas, 824 plate). Concept art, not yet the production icon set.
 - `combray-glyph.svg`: the text-mark glyph, dark on cream.
+- `words.html`: the front-runner text marks and lockups with the madeleine as the app icon, plus the solid, flat madeleine.
 - `locked.html`: the locked system in every context (lockups, sizes, Dock, Command-Tab, App Store, iPhone home screen).
 - `studio.html`: rounds one to three, every direction (M, T, H, P, R, L, S, Q).
 - `shortlist.html`: the picks, the real-handwriting letters, the quill and nib, Combray / Combray, and names.
