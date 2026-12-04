@@ -368,6 +368,7 @@ body.cream header.bar .pdx{color:#1E1912}
 .sizes2>div{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap;padding:30px 26px}
 .sizes2 .p{background:#FAF5EB}.sizes2 .k{background:#0B0B0B}
 .sizes2 figure{margin:0;display:grid;justify-items:center;gap:6px;font-size:11px;color:#8a7f70}
+.ios3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ios3>div{border-radius:12px;padding:28px 18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 10px;justify-items:center}.ios3 .l{background:linear-gradient(160deg,#C9D6E8,#E9E1D3)}.ios3 .d{background:linear-gradient(160deg,#1B2233,#3A2F28)}.ios3 figure{margin:0;display:grid;justify-items:center;gap:6px;width:100%}.ios3 svg{width:100%;max-width:68px;height:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18))}.ios3 figcaption{font:500 11px/1 var(--sans);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);white-space:nowrap}.ios3 .l figcaption{color:#1E1912;text-shadow:none}.ion{font-size:13px;color:#5b5246;margin-top:10px;max-width:70ch}@media (max-width:900px){.ios3{grid-template-columns:1fr}}
 .ctx3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .ctx3>div{border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
 @media (max-width:900px){.hero3{grid-template-columns:1fr;padding:30px 22px}.row3,.sizes2,.ctx3{grid-template-columns:1fr}}
@@ -376,11 +377,12 @@ body.cream header.bar .pdx{color:#1E1912}
 <header class="bar"><div class="wrap"><span class="pdx" id="pdxTop"></span><span class="crumb">Combray · locked</span></div></header>
 
 <main class="wrap">
-  <div class="intro"><h1>The madeleine, locked</h1><p>One mark everywhere: the R3 madeleine, dark on cream, as the app icon and as the text mark. Dark on cream comes first; the black versions are secondary. Three names: Combray, Combray Scribe, and Combray Scribe — In Search of Lost Time.</p></div>
+  <div class="intro"><h1>The madeleine, locked</h1><p>One mark everywhere: the R3 madeleine, dark on cream, as the app icon and as the text mark. Dark on cream comes first; the black versions are secondary. The name is Combray or Combray Scribe; In Search of Lost Time is the subtitle. One icon, drawn for Mac and iOS.</p></div>
   <section class="sec" style="border-top:0;padding-top:8px"><div id="hero"></div></section>
   <section class="sec"><div class="lbl">Names</div><div class="rows" id="rows"></div></section>
   <section class="sec"><div class="lbl">Icon sizes</div><div id="sizes"></div></section>
-  <section class="sec"><div class="lbl">Dock, Command-Tab and App Store</div><div id="ctx"></div><p style="height:40px"></p></section>
+  <section class="sec"><div class="lbl">Dock, Command-Tab and App Store</div><div id="ctx"></div></section>
+  <section class="sec"><div class="lbl">iPhone home screen</div><div id="ios"></div><p class="ion">On iOS the icon is a full-bleed square and the system cuts the rounded corners, so the madeleine is drawn about 20% larger than on the Mac plate. Same art, same colours.</p><p style="height:40px"></p></section>
 </main>
 
 <div class="proof" id="proof" hidden></div>
@@ -864,13 +866,13 @@ const RC = { id:'R3c', name:'The madeleine, cream', bg:'#FAF5EB', glyph:R3M.glyp
 const NAMES3 = [
   { n:'Combray', d:'Combray' },
   { n:'Combray Scribe', d:'Combray <span class="g">Scribe</span>' },
-  { n:'Combray Scribe', d:'Combray <span class="g">Scribe</span>', s:'— In Search of Lost Time' },
+  { n:'Combray Scribe', d:'Combray <span class="g">Scribe</span>', s:'In Search of Lost Time' },
 ];
 const TMK = (cut, n) => `${tile(RC, cut)}${n}™`;
 function render(){
-  document.getElementById('hero').innerHTML = `<div class="hero3">${icon(RC)}<div><div class="hn">${NAMES3[2].d}</div><div class="hs">— In Search of Lost Time</div><div class="hb">by ★★★★★ × PARADOX</div></div></div>`;
+  document.getElementById('hero').innerHTML = `<div class="hero3">${icon(RC)}<div><div class="hn">${NAMES3[2].d}</div><div class="hs">In Search of Lost Time</div><div class="hb">by ★★★★★ × PARADOX</div></div></div>`;
   document.getElementById('rows').innerHTML = NAMES3.map((x, i) => `<div class="row3">${['p','k'].map(c => { const cut = c === 'p' ? '#FAF5EB' : '#0B0B0B';
-    return `<div class="${c}">${c === 'p' ? `<span class="tag">${i + 1} · ${x.n}${x.s ? ' ' + x.s : ''}</span>` : ''}<div class="lk3">${icon(RC)}<div><div class="n">${x.d}</div>${x.s ? `<div class="s">${x.s}</div>` : ''}<div class="by">by ★★★★★ × PARADOX</div></div></div>
+    return `<div class="${c}">${c === 'p' ? `<span class="tag">${i + 1} · ${x.n}${x.s ? ' + subtitle' : ''}</span>` : ''}<div class="lk3">${icon(RC)}<div><div class="n">${x.d}</div>${x.s ? `<div class="s">${x.s}</div>` : ''}<div class="by">by ★★★★★ × PARADOX</div></div></div>
       <div class="tx">${TMK(cut, x.n)}</div><div class="ft">Made by PARADOX: Focus™, ${TMK(cut, x.n)}, INT./EXT.™, Usage™</div></div>`; }).join('')}</div>`).join('');
   const fig = (px) => `<figure>${icon(RC,'').replace('<svg ', `<svg width="${px}" height="${px}" `)}<figcaption>${px}</figcaption></figure>`;
   document.getElementById('sizes').innerHTML = `<div class="sizes2"><div class="p">${[192,128,64,32,16].map(fig).join('')}</div><div class="k">${[192,128,64,32,16].map(fig).join('')}</div></div>`;
@@ -880,6 +882,12 @@ function render(){
     <div class="cmdtab" style="padding:34px 12px;border-radius:0"><div class="panel">${['#3A3F4B','#2F6FED'].map(c => `<div class="app">${grey(c)}<span>&nbsp;</span></div>`).join('')}<div class="app on">${icon(RC,'')}<span>Combray Scribe</span></div></div></div>
     <div style="display:grid;place-items:center;padding:22px;background:#F3ECDD"><div class="app2" style="width:100%;background:#FAF5EB;border:1px solid rgba(30,25,18,.1)">${icon(RC)}<div><div class="an">Combray Scribe</div><div class="as2">In Search of Lost Time</div><div class="ct">Name 14/30 · Subtitle 22/30 · Free</div></div></div></div></div>`;
 }
+
+function iosIcon(d){ const u = uid(); return `<svg viewBox="0 0 1024 1024" role="img" aria-label="${d.name} iOS icon"><defs><clipPath id="${u}i"><rect width="1024" height="1024" rx="229"/></clipPath></defs><g clip-path="url(#${u}i)"><rect width="1024" height="1024" fill="${d.bg}"/><g transform="translate(512 512) scale(1.2) translate(-512 -516)">${d.art(u)}</g></g></svg>`; }
+const iosGrey = (c) => `<svg viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="229" fill="${c}"/></svg>`;
+function renderIOS(){ const cols = ['#34C759','#0A84FF','#FF9F0A','#FFFFFF','#5E5CE6','#FF375F','#8E8E93'];
+  const screen = (k) => `<div class="${k}">` + cols.map((c, i) => `<figure>${i === 5 ? iosIcon(RC) : iosGrey(c)}<figcaption>${i === 5 ? 'Combray' : '&nbsp;'}</figcaption></figure>`).join('') + `<figure>${iosGrey(k === 'l' ? '#E5E5EA' : '#2C2C2E')}<figcaption>&nbsp;</figcaption></figure></div>`;
+  document.getElementById('ios').innerHTML = `<div class="ios3">${screen('l')}${screen('d')}</div>`; }
 
 /* Name candidates: [descriptor, why, App Store subtitle, note]. Shown with R3. */
 const NAMES = {
@@ -960,5 +968,5 @@ if (0) document.getElementById('copy2').addEventListener('click', () => {
   try { navigator.clipboard.writeText(t).then(() => done('Copied: ' + t), () => done(t)); } catch (e) { done(t); }
 });
 document.body.classList.add('cream'); document.getElementById('pdxTop').innerHTML = pdx();
-render();
+render(); renderIOS();
 </script>

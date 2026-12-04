@@ -6,14 +6,15 @@ All the icon and name exploration for the first public release, saved 4 December
 
 - **Mark:** the R3 madeleine (the "half-set, upright" madeleine): sketched in ink on the left of an upright gold slash, solid on the right with the fan cut out. It is used both as the app icon and as the text mark beside the name.
 - **Colour:** dark on cream first (`#1E1912` on `#FAF5EB`, slash `#B0761A`). Black (`#0B0B0B`) is secondary.
-- **Name:** Combray, or Combray Scribe, or Combray Scribe — In Search of Lost Time. Set in the sans (Graphik), no italics; "Scribe" and the subtitle in gold-brown `#7A5414` on cream, `#D9A93B` on black.
+- **Name:** Combray or Combray Scribe. **Subtitle:** In Search of Lost Time (the dash in "Combray Scribe — In Search of Lost Time" only marks the subtitle). Set in the sans (Graphik), no italics; "Scribe" and the subtitle in gold-brown `#7A5414` on cream, `#D9A93B` on black.
+- **Platforms:** Mac and iOS, one icon. On iOS it is a full-bleed square (the system cuts the corners) with the madeleine about 20% larger than on the Mac plate.
 - **App Store:** name "Combray Scribe" (14/30), subtitle "In Search of Lost Time" (22/30).
 
 ## Files
 
 - `combray-icon-cream.svg`, `combray-icon-cream-1024.png`: the locked app icon on the macOS grid (1024 canvas, 824 plate). Concept art, not yet the production icon set.
 - `combray-glyph.svg`: the text-mark glyph, dark on cream.
-- `locked.html`: the locked system in every context (lockups, sizes, Dock, Command-Tab, App Store).
+- `locked.html`: the locked system in every context (lockups, sizes, Dock, Command-Tab, App Store, iPhone home screen).
 - `studio.html`: rounds one to three, every direction (M, T, H, P, R, L, S, Q).
 - `shortlist.html`: the picks, the real-handwriting letters, the quill and nib, Combray / Combray, and names.
 - `picker.html`, `selections.html`, `systems.html`, `front-runner.html`, `listing.html`: the picking and naming rounds, and the App Store page draft with its accuracy notes.
@@ -22,4 +23,4 @@ Each page is a single self-contained HTML file; open it in a browser.
 
 ## Still to do
 
-The production icon: the madeleine redrawn as a clean vector, exported as a full macOS icon set (asset catalog / `.icns`) to replace `installMadeleineDockIcon()` in `Theme.swift`, plus the new footer glyph in `px.js`.
+The production icon: the madeleine redrawn as a clean vector, exported as macOS and iOS icon sets (asset catalog) to replace `installMadeleineDockIcon()` in `Theme.swift`, plus the new footer glyph in `px.js`.

@@ -348,7 +348,7 @@ mark.fx{background:rgba(217,169,59,.28);color:inherit;border-radius:3px;padding:
 <main class="wrap">
   <div class="intro"><h1>Name and listing</h1><p>Combray or Combray Scribe, with In Search of Lost Time as a subtitle below the name or after a colon. All four are shown in the winning system (the letter icon, the R3 madeleine as the text mark, all in the sans). Pick one and the App Store page below updates. The description is your text, word for word.</p></div>
   <section class="sec" style="border-top:0;padding-top:8px"><div class="lbl">Name</div><div class="opts" id="opts"></div></section>
-  <section class="sec"><div class="lbl">App Store page</div><div class="tgl"><button class="chip" data-fix="0" aria-pressed="true">Your text</button><button class="chip" data-fix="1" aria-pressed="false">With the three fixes</button></div><div id="store"></div>
+  <section class="sec"><div class="lbl">App Store page</div><div class="tgl"><button class="chip" data-fix="0" aria-pressed="true">Your text</button><button class="chip" data-fix="1" aria-pressed="false">With the two fixes</button></div><div id="store"></div>
     <div class="notes" id="notes"></div><p style="height:40px"></p></section>
 </main>
 
@@ -839,16 +839,15 @@ function lock(o, cut){ return `<div class="ol">${icon(LET)}<div><div class="n">$
   <div class="tx">${tile(R3M, cut)}${o.name}™</div>`; }
 /* Labern's description. Each fix: [his words, the correction]. */
 const FIXES = [
-  ['a tool for Mac and iOS', 'a tool for Mac (your iPhone becomes its camera)'],
   ['Its neural engine transcribes', 'Its AI transcribes'],
   ['the modern human eye and read', 'the modern human eye can’t read'],
 ];
 function desc(name){
   const f = (i) => fix ? `<mark class="fx">${FIXES[i][1]}</mark>` : `<mark class="fx">${FIXES[i][0]}</mark>`;
   return `<p>Upload letters and transcribe the unreadable letters from the past. Unravel your family history. Reminisce about relationships lost. Remember times long since passed.</p>
-  <p>${name} is ${f(0)} that allows you to take a photo of a letter and read it. ${f(1)} everything and makes intelligent guesses where handwriting is literally illegible.</p>
+  <p>${name} is a tool for Mac and iOS that allows you to take a photo of a letter and read it. ${f(0)} everything and makes intelligent guesses where handwriting is literally illegible.</p>
   <p>It has a number of other useful features, such as guessing the sex, age and intent of the writer, and allows you to build up a chronology of relationships between the epistolary mates.</p>
-  <p>At its simplest, it transcribes texts ${f(2)}. At its deepest, you can weave together a past you otherwise couldn’t see.</p>`;
+  <p>At its simplest, it transcribes texts ${f(1)}. At its deepest, you can weave together a past you otherwise couldn’t see.</p>`;
 }
 function render(){
   const O = OPTS[oi] || OPTS[2];
@@ -862,7 +861,7 @@ function render(){
     <div class="promo">Dip the Madeleine in the tea: use Combray to unravel the past.</div>
     <div class="desc">${desc(O.name)}</div></div>`;
   document.getElementById('notes').innerHTML = [
-    `<b>Mac only, for now.</b> Combray is a macOS app (macOS 14 and later). The iPhone is used as a camera through a QR code and a local web page, not as an iOS app. The App Store rejects listings that claim a platform the build doesn't ship on.`,
+    `<b>Mac and iOS.</b> Ship both under one app record as a universal purchase: one listing, one name, one icon, and a single "Get" covers iPhone, iPad and Mac. The description can only claim iOS once the iOS build is live.`,
     `<b>“Neural engine.”</b> Apple's name for the chip in its devices. Combray sends the page to Claude, Anthropic's model, through its API, so the Neural Engine is not involved. Apple treats inaccurate metadata as grounds for rejection.`,
     `<b>Typo.</b> “the modern human eye and read” is missing a word; “can’t read” fits the sentence that follows.`,
     `<b>Placement.</b> “Dip the Madeleine in the tea” is shown as the promotional text (170 characters maximum, and changeable without a new review); it is 62 characters. The description is limited to 4,000 characters; yours is about 750.`,
