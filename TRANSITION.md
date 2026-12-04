@@ -4,7 +4,7 @@ This branch, `transition`, is the bridge between the legacy Combray and Combray 
 
 | | Where | State |
 |---|---|---|
-| **Legacy** | `Labern/Combray`, tag `v0.15.3` and branch `legacy` (both at `6ab05c3`, the last commit on `main`) | Preserved as it is. Never rewrite either. |
+| **Legacy** | `Labern/Combray`, tag `v0.15.3` (`6ab05c3`, the last commit on `main`) and branch `legacy/v0.15.3`, which also archives the v1 product site and an inventory | Preserved as it is. Never rewrite either. |
 | **Transition** | This branch | Brand and site changes for the move to PARADOXICA, tested here. Not merged into `main`. |
 | **v1** | The PARADOXICA company repository | Not created yet. Ships signed and notarised as a .dmg and on the Mac App Store; Windows next. |
 

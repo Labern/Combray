@@ -1,6 +1,6 @@
 # Combray
 
-> **Transition branch.** The legacy app is preserved at tag `v0.15.3` and branch `legacy`. Combray v1 will ship from the PARADOXICA company repository. See [TRANSITION.md](TRANSITION.md).
+> **Transition branch.** The legacy app is preserved at tag `v0.15.3` and branch `legacy/v0.15.3`. Combray v1 will ship from the PARADOXICA company repository. See [TRANSITION.md](TRANSITION.md).
 
 *One bite of the madeleine brings it all back.*
 
