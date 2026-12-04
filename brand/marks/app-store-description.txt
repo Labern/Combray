@@ -8,24 +8,28 @@ At its simplest, it transcribes texts the modern human eye can’t read. At its 
 
 HOW IT WORKS
 
-1. Capture. Scan the QR code Combray shows on your Mac and your iPhone becomes its camera, sending each page straight to the Mac over your Wi-Fi. Or add photos and scans already on your Mac. A letter can have any number of pages.
+1. Adding pages. Photograph each page with your iPhone: scan the QR code Combray shows and the phone’s camera sends the pages to your Mac over Wi-Fi, with no app to install. Or upload image files from your Mac (photos, scans, HEIC, screenshots), or drag them into the window. A letter can have any number of pages; add, replace or remove pages at any time.
 
-2. Transcription. All the pages of a letter go together to Claude, Anthropic’s AI model, which reads the handwriting in the context of the whole letter, not word by word. Automatic mode uses Claude Opus, the most capable model, and falls back to Claude Sonnet if your plan doesn’t include Opus. You can also choose either.
+2. Transcription. All the pages go to Claude together, in order, so the hand is read in the context of the whole document. The text is transcribed faithfully: original spelling, punctuation, line breaks and every mark and symbol, nothing tidied. A word that can’t be read becomes [illegible], with the reason. Automatic mode uses Claude Opus and falls back to Claude Sonnet if your plan doesn’t include Opus.
 
-3. What comes back. Not just text, but a structured record: the full transcription; a title and summary; the date, where in the letter it came from and how sure the reading is; the sender, the recipients and everyone mentioned; the likely place; the relationship and its state; what the writer wanted; notable quotes; an estimate of the writer’s sex and age from the hand; and every doubtful passage, with the reason it is doubtful. Words that can’t be read are marked [illegible], never invented.
+3. Any document. Claude works out what each one is (letter, postcard, card, telegram, note, recipe, invitation, diary entry, list, receipt, poem, printed page, screenshot) and names it: “Postcard from Venice to Eleanor”.
 
-4. Checking. The photo and the transcription sit side by side; zoom in on any word. Ask Claude about a passage and accept or reject its proposed correction, or edit by hand.
+4. The record. A title, a short summary, sender, recipients, everyone mentioned, notable quotes, and a date: written or inferred, with a confidence. Pet names are resolved to real people (“sweetness” becomes “Mum”). A quiet meta reading adds the likely place, the relationship, its state, what the writer wanted, and the writer’s likely sex and age, judged from the handwriting itself. Tell Combray about yourself and it recognises your own hand.
 
-5. Your archive. Letters are kept on your Mac as plain folders of images and text, indexed for instant full-text search. Browse by letter, person or year, or read two people’s letters as one conversation. Back up to iCloud Drive, export any letter as a Word document, or hear it read aloud by an on-device voice matched to the writer, each word highlighted as it is spoken.
+5. Checking. The page and the transcription side by side, resizable, or full size. Doubtful readings are queued for review: approve each, or mark it not right. Ask Claude about any passage (it looks at the original page) and accept its correction, or edit the text, title, date and people yourself; the summary and meta refresh to match.
 
-6. Account. Sign in with your Claude account or an Anthropic API key. Your archive stays on your Mac; pages are sent to Claude only to be transcribed.
+6. People and time. One entry per real person, with spellings, nicknames and relations merged. Browse chronologically, by person or by year, or read a correspondence as a modern chat. Describe a letter (“angry letters from the 1960s”) and Claude finds it, saying why it matches.
+
+7. Read aloud. An on-device voice matched to the writer reads any letter, highlighting each word, and says period money and abbreviations correctly (“3/6” is “three and six”).
+
+8. Keeping it. Stored on your Mac as plain folders of images and text. Back up to iCloud Drive, export to Word, copy, share through Gmail, or browse a private web viewer on your Mac or Wi-Fi. Sign in with your Claude account or an API key; pages go to Claude only to be read.
 
 USE CASES
 
-• Genealogy: transcribe a family’s letters, diaries and journals, then trace family history by person, place and year. Find every letter that mentions an ancestor.
-• Love letters: read both sides of a courtship in order, as a conversation.
+• Genealogy: transcribe a family’s letters, diaries and journals, then trace family history by person and year.
+• Love letters: a courtship, read in order as a conversation.
 • Letters home from war: soldiers’ letters, field postcards and telegrams, dated and placed.
-• Diaries and journals: years of handwritten entries made searchable.
+• Diaries and journals: years of handwritten entries, readable at last.
 • Recipes and household papers: a grandmother’s recipe cards, notes and lists.
-• Research: historians, archivists and students transcribing handwritten manuscripts and primary sources.
-• An inheritance: a box of papers from a house clearance, read, dated and understood.
+• Research: historians, archivists and students working with handwritten manuscripts.
+• An inheritance: a box of papers, read, dated and understood.

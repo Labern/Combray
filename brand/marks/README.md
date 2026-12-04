@@ -15,7 +15,7 @@ All the icon and name exploration for the first public release, saved 4 December
 - **App Store name:** Combray (7/30). **Subtitle:** In Search of Lost Time (22/30).
 - **Promotional text:** Read illegible letters at last. Dip the Madeleine in the tea: use Combray to unravel the past. (94/170)
 - **Keywords** (they do the search work, 100/100): `transcribe,handwriting,cursive,decipher,illegible,letters,read,genealogy,family,history,old,ocr,scan`
-- **Description** (3,148/4,000): Labern's opening section (being rewritten; up to about 1,540 characters fits), then HOW IT WORKS, then USE CASES. Screenshots come from the next version. Ready to paste: `app-store-description.txt`.
+- **Description** (3,796/4,000): Labern's opening section (being rewritten; about 900 characters fits), then HOW IT WORKS (checked against the source), then USE CASES. Screenshots come from the next version. Ready to paste: `app-store-description.txt`.
 - **Platforms:** Mac and iOS, one icon. On iOS it is a full-bleed square (the system cuts the corners) with the madeleine about 20% larger than on the Mac plate.
 
 Superseded along the way: gold "Scribe", the colon names, and a functional App Store subtitle (its words moved to the keywords and promotional text).
