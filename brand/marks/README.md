@@ -2,6 +2,15 @@
 
 All the icon and name exploration for the first public release, saved 4 December 2026.
 
+## First pick (4 December 2026)
+
+- **App Store name:** Combray (7/30).
+- **Subtitle:** In Search of Lost Time (22/30).
+- **Promotional text:** Read illegible letters at last. Dip the Madeleine in the tea: use Combray to unravel the past. (94/170)
+- **Keywords** (they do the search work, 100/100): `transcribe,handwriting,cursive,decipher,illegible,letters,read,genealogy,family,history,old,ocr,scan`
+- **Description:** Labern's text, with "Its AI" for "Its neural engine" and "can't read" for "and read". See `final-plain.html`.
+- **Words in one ink**, no gold; the gold is only the slash in the icon.
+
 ## Locked
 
 - **Mark:** the R3 madeleine (the "half-set, upright" madeleine): sketched in ink on the left of an upright gold slash, solid on the right with the fan cut out. It is used both as the app icon and as the text mark beside the name.

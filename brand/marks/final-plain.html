@@ -396,7 +396,7 @@ body.cream header.bar .pdx{color:#1A1918}
 <header class="bar"><div class="wrap"><span class="pdx" id="pdxTop"></span><span class="crumb">Combray · final icon</span></div></header>
 
 <main class="wrap">
-  <div class="intro"><h1>The final icon, four names</h1><p>No gold in the words: one ink throughout. First, the two you want: Combray, and Combray Scribe, each with In Search of Lost Time as the subtitle underneath. Then the four from before. Under each row is how it reads in the App Store; below, the description.</p></div>
+  <div class="intro"><h1>The final icon, four names</h1><p>Your first pick: Combray, with In Search of Lost Time as the subtitle, the description, and the keywords doing the search work. One ink throughout. The alternatives follow; the full App Store copy is at the bottom.</p></div>
   <section class="sec" style="border-top:0;padding-top:8px"><div id="fin"></div></section>
   <section class="sec"><div class="lbl">App Store description</div><div id="desc"></div><p style="height:40px"></p></section>
 </main>
@@ -932,7 +932,11 @@ let di = 0; try { const v = localStorage.getItem('combray-desc-name'); if (v !==
 function renderDesc(){
   const x = FN[di], nm = x.sn;
   const promo = x.ss === 'In Search of Lost Time' ? 'Read illegible letters at last. Dip the Madeleine in the tea: use Combray to unravel the past.' : 'Dip the Madeleine in the tea: use Combray to unravel the past.';
-  const kw = 'transcribe,handwriting,handwritten,cursive,decipher,genealogy,family,history,old,diary,journal,ocr';
+  /* Keywords: every word not already in the name or subtitle, in priority order, up to 100 characters. */
+  const used = new Set((x.sn + ' ' + x.ss).toLowerCase().split(/[^a-z]+/));
+  const KW2 = ['transcribe','handwriting','cursive','decipher','illegible','letters','read','genealogy','family','history','old','ocr','scan','handwritten','diary','journal','faded'];
+  const kwl = []; for (const w of KW2) { if (!used.has(w) && [...kwl, w].join(',').length <= 100) kwl.push(w); }
+  const kw = kwl.join(',');
   document.getElementById('desc').innerHTML = `<div class="dsc"><div class="sw">${FN.map((f, i) => `<button data-d="${i}" aria-pressed="${i === di}">${f.n}</button>`).join('')}</div>
     <div class="hd">${iconB(RC)}<div><div class="an">${nm}</div><div class="as">${x.ss}</div></div></div>
     <h4>Promotional text · ${promo.length}/170</h4><p class="promo">${promo}</p>
@@ -946,7 +950,7 @@ function renderDesc(){
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (!b) return; di = +b.dataset.d; try { localStorage.setItem('combray-desc-name', di); } catch (x) {} renderDesc(); });
 function renderFinal(){
   document.getElementById('fin').innerHTML = `<div class="fin">` + FN.map((x, i) => `<div class="item"><div class="row">${['p','k'].map(c => { const cut = c === 'p' ? '#FAF5EB' : '#0B0B0B';
-    return `<div class="${c}">${c === 'p' ? `<span class="tag" style="color:#1A1918;opacity:.55">${i + 1} · ${x.n}</span>` : `<span class="tag" style="color:#fff;opacity:.5">On black</span>`}
+    return `<div class="${c}">${c === 'p' ? `<span class="tag" style="color:#1A1918;opacity:.55">${i + 1} · ${x.n}${i === 0 ? ' · your first pick' : ''}</span>` : `<span class="tag" style="color:#fff;opacity:.5">On black</span>`}
       <div class="L">${iconB(RC)}<div><div class="n">${x.d}</div>${x.sub ? `<div class="sb2">${x.sub}</div>` : ''}<div class="by">by ★★★★★ × PARADOX</div></div></div>
       <div class="r" style="font-size:24px">${tile(RC, cut)}${x.t}™</div>
       <div class="r" style="font-size:14px;opacity:.85">Made by PARADOX: Focus™, ${tile(RC, cut)}${x.t}™, INT./EXT.™, Usage™</div></div>`; }).join('')}</div>
