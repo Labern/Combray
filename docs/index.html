@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Combray — every letter, kept forever</title>
-<meta name="description" content="Combray photographs your handwritten letters, transcribes the handwriting with Claude, and keeps them in a searchable archive — the original beside a faithful reading, for good. For macOS." />
+<meta name="description" content="Combray photographs your handwritten letters, transcribes the handwriting with Claude, and keeps them in a searchable archive — the original beside a faithful reading, for good. For Mac, with Windows next." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
@@ -47,8 +47,11 @@ nav{
   padding:16px 28px; transition:background .4s ease, box-shadow .4s ease, backdrop-filter .4s ease;
 }
 nav.scrolled{background:rgba(250,245,235,.82); backdrop-filter:saturate(1.3) blur(14px); box-shadow:0 1px 0 var(--line)}
-.brand{display:flex; align-items:center; gap:11px; font-family:var(--display); font-weight:600; font-size:1.28rem; letter-spacing:.01em}
-.brand .made{width:30px; height:26px}
+/* The Combray text logo: the madeleine glyph in its rounded-square border, then the name in the sans with ™. */
+.brand{display:inline-flex; align-items:center; font-family:"Graphik","Helvetica Neue",Helvetica,Arial,sans-serif; font-weight:500; font-size:1.2rem; line-height:1; letter-spacing:-.005em; color:#1A1918; white-space:nowrap}
+.brand .tl{display:inline-block; position:relative; box-sizing:border-box; flex:none; width:1.75em; height:1.75em; border:.085em solid currentColor; border-radius:26%; margin-right:.42em; --cut:var(--paper)}
+.brand .tl svg{position:absolute; inset:0; margin:auto; height:.95em; width:.91em; fill:currentColor}
+.hero-mark{font-size:clamp(1.7rem,3.4vw,2.3rem); margin-bottom:22px}
 .nav-links{display:flex; align-items:center; gap:30px}
 .nav-links a{color:var(--ink-soft); font-size:1rem; letter-spacing:.01em}
 .nav-links a:hover{color:var(--gold-deep)}
@@ -74,7 +77,6 @@ nav.scrolled{background:rgba(250,245,235,.82); backdrop-filter:saturate(1.3) blu
 .hero{text-align:center; padding:52px 0 10px}
 .eyebrow{display:inline-flex; align-items:center; gap:10px; color:var(--gold-deep); font-family:var(--display);
   font-weight:500; letter-spacing:.16em; text-transform:uppercase; font-size:.82rem; margin-bottom:26px}
-.eyebrow .made{width:26px;height:22px}
 h1{font-family:var(--display); font-weight:600; font-size:clamp(3rem,7.2vw,5.4rem); line-height:1.03;
   letter-spacing:-.02em; color:var(--ink); margin:0 auto; max-width:16ch}
 h1 em{font-style:italic; color:var(--gold-deep)}
@@ -171,7 +173,7 @@ h2{font-family:var(--display); font-weight:600; font-size:clamp(1.9rem,4.2vw,2.9
 
 /* ---------- footer ---------- */
 footer{text-align:center; padding:56px 28px 70px; color:var(--muted); border-top:1px solid var(--line)}
-footer .brand{justify-content:center; color:var(--ink); margin-bottom:14px}
+footer .brand{justify-content:center; margin-bottom:14px}
 footer a{color:var(--gold-deep)}
 footer .small{font-size:.9rem; margin-top:10px}
 
@@ -192,23 +194,18 @@ footer .small{font-size:.9rem; margin-top:10px}
   .hero-shot{transform:none!important}
   html{scroll-behavior:auto}
 }
+/* The maker's line carries the company mark, ★★★★★ × PARADOX, at the height of the text around it. */
+footer .made .pdx{display:inline-block;vertical-align:-.12em;color:inherit;border:0}
+footer .made .pdx svg{height:.95em;width:auto;display:block}
 </style>
 </head>
 <body>
 
-<!-- madeleine symbol -->
-<svg width="0" height="0" style="position:absolute"><symbol id="madeleine" viewBox="0 0 100 80">
-  <defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#F0D07E"/><stop offset="1" stop-color="#C68F27"/></linearGradient></defs>
-  <path d="M50 7 C75 7 91 30 91 57 C91 66 85 71 74 71 L26 71 C15 71 9 66 9 57 C9 30 25 7 50 7 Z" fill="url(#mg)" stroke="#9A6C1B" stroke-width="1.4"/>
-  <g stroke="#9A6C1B" stroke-width="1.1" stroke-linecap="round" opacity=".5">
-    <path d="M50 68 L18 50" fill="none"/><path d="M50 68 L28 30" fill="none"/><path d="M50 68 L40 17" fill="none"/>
-    <path d="M50 68 L50 13" fill="none"/><path d="M50 68 L60 17" fill="none"/><path d="M50 68 L72 30" fill="none"/><path d="M50 68 L82 50" fill="none"/>
-  </g>
-</symbol></svg>
+<!-- the Combray text-logo glyph: the madeleine, sketched left of the slash, solid right -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="cbg_L" clipPathUnits="userSpaceOnUse"><path d="M-20 -20 L59.13 -20 L40.87 100 L-20 100Z"/></clipPath><clipPath id="cbg_R" clipPathUnits="userSpaceOnUse"><path d="M59.13 -20 L130 -20 L130 100 L40.87 100Z"/></clipPath><clipPath id="cbg_m" clipPathUnits="userSpaceOnUse"><path d="M50 7 C75 7 91 30 91 57 C91 66 85 71 74 71 L26 71 C15 71 9 66 9 57 C9 30 25 7 50 7 Z"/></clipPath></defs><symbol id="cbg" viewBox="4 -8 92 96"><g><g clip-path="url(#cbg_L)"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M50 7 C75 7 91 30 91 57 C91 66 85 71 74 71 L26 71 C15 71 9 66 9 57 C9 30 25 7 50 7 Z" stroke-width="3.4"/><path d="M50 7 C75 7 91 30 91 57 C91 66 85 71 74 71 L26 71 C15 71 9 66 9 57 C9 30 25 7 50 7 Z" stroke-width="2.04" opacity=".55" transform="translate(.9 -.7) rotate(1.2 50 39)"/><g stroke-width="2.72" opacity=".9"><path d="M50 68 Q33.16 59.16 18 50"/><path d="M50 68 Q38.17 47.99 28 30"/><path d="M50 68 Q44.18 43.53 40 17"/><path d="M50 68 Q49.19 40.36 50 13"/><path d="M50 68 Q54.19 41.19 60 17"/><path d="M50 68 Q60.20 49.72 72 30"/><path d="M50 68 Q65.21 58.55 82 50"/></g></g></g><g clip-path="url(#cbg_R)"><path d="M50 7 C75 7 91 30 91 57 C91 66 85 71 74 71 L26 71 C15 71 9 66 9 57 C9 30 25 7 50 7 Z" fill="currentColor"/><g stroke="var(--cut,#000)" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M50 68 L18 50"/><path d="M50 68 L28 30"/><path d="M50 68 L40 17"/><path d="M50 68 L50 13"/><path d="M50 68 L60 17"/><path d="M50 68 L72 30"/><path d="M50 68 L82 50"/></g></g></g><path d="M57 -6 L43 86" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></symbol></svg>
 
 <nav id="nav">
-  <a class="brand" href="#top"><svg class="made"><use href="#madeleine"/></svg>Combray</a>
+  <a class="brand" href="#top" aria-label="Combray™"><span class="tl"><svg viewBox="4 -8 92 96" aria-hidden="true"><use href="#cbg"/></svg></span>Combray™</a>
   <div class="nav-links">
     <a href="#transcribe">Features</a>
     <a href="#read">Reading</a>
@@ -221,7 +218,8 @@ footer .small{font-size:.9rem; margin-top:10px}
 
   <!-- HERO -->
   <header class="hero wrap">
-    <span class="eyebrow reveal"><svg class="made"><use href="#madeleine"/></svg>For&nbsp;macOS</span>
+    <span class="brand hero-mark reveal" role="img" aria-label="Combray™"><span class="tl"><svg viewBox="4 -8 92 96" aria-hidden="true"><use href="#cbg"/></svg></span>Combray™</span><br>
+    <span class="eyebrow reveal">For&nbsp;Mac · Windows&nbsp;next</span>
     <h1 class="reveal">Every letter,<br><em>kept forever.</em></h1>
     <p class="lede reveal">Combray photographs your handwritten letters, transcribes the handwriting with Claude, and keeps them in a searchable archive — the original beside a faithful reading, for good.</p>
     <p class="tagline reveal">One bite of the madeleine brings it all back.</p>
@@ -233,7 +231,7 @@ footer .small{font-size:.9rem; margin-top:10px}
       <a class="btn btn-ghost" href="#install">Install with Homebrew</a>
     </div>
     <p class="require reveal"><a href="https://claude.ai" target="_blank" rel="noopener">Currently requires a Claude subscription — sign up here ↗</a></p>
-    <p class="hero-meta reveal">macOS 13+ · <s>Free for 28 days</s> <b>Free right now for a limited time</b></p>
+    <p class="hero-meta reveal">macOS 14+ · <s>Free for 28 days</s> <b>Free right now for a limited time</b></p>
     <div class="hero-shot reveal" id="heroShot">
       <div class="window">
         <div class="bar"><i></i><i></i><i></i><span class="t">Combray — Letter to my dear friend</span></div>
@@ -262,7 +260,7 @@ footer .small{font-size:.9rem; margin-top:10px}
           <code id="brewcmd">brew tap Labern/combray &amp;&amp; brew install --cask combray</code>
           <button class="copy" id="copyBtn">Copy</button>
         </div>
-        <p class="fine">macOS 13 or later · Apple Silicon.<br>
+        <p class="fine">macOS 14 or later · Apple Silicon.<br>
           Transcription runs on Claude, so you sign in with a <a href="https://claude.ai" target="_blank" rel="noopener"><b>paid Claude plan</b></a> — for now; wider access is coming.<br>
           First launch: right-click <b>Combray</b> in Applications → <b>Open</b> (it isn't notarized yet).</p>
         <p class="soon"><b>Lifetime license</b> — coming soon.</p>
@@ -408,9 +406,9 @@ footer .small{font-size:.9rem; margin-top:10px}
 </main>
 
 <footer>
-  <div class="brand"><svg class="made" style="width:28px;height:24px"><use href="#madeleine"/></svg>Combray</div>
+  <div class="brand" role="img" aria-label="Combray™"><span class="tl"><svg viewBox="4 -8 92 96" aria-hidden="true"><use href="#cbg"/></svg></span>Combray™</div>
   <p>Named for Proust's village of recovered memory — and yes, the icon is a madeleine.</p>
-  <p class="small">Made by <a href="https://github.com/Labern/Combray">Labern</a> · Mac only, for now · © 2026</p>
+  <p class="small made">Made by <a class="pdx" href="https://paradoxica.co.uk" aria-label="★★★★★ × PARADOX"><svg viewBox="432.333 499.333 1056 93.333" aria-hidden="true" style="--h:1.27434;--w:14.41835;--drop:0.10467"><svg x="432.333" y="499.333" width="1056" height="93.333" viewBox="432.333 499.333 1056 93.333" overflow="hidden"><defs> <path id="pf401_font_2_722" d="M.5 .8593445 .3829956 .49899293H.01399231L.31098939 .2757721 .19699097-.078567508 .5 .14064026 .8019867-.078567508 .68899539 .2757721 .9850006 .49899293H.6159973L.5 .8593445Z"/> <path id="pf401_font_3_1" d=""/> <path id="pf401_font_4_1" d="M.07998657 .13085938 .23399353 .28585816 .3880005 .13085938 .43598939 .17884827 .28199769 .33285523 .43598939 .48684693 .3880005 .5348511 .23399353 .3798523 .07998657 .5348511 .032989503 .48684693 .18699646 .33285523 .032989503 .17884827 .07998657 .13085938Z"/> <path id="pf401_font_5_1" d=""/> <path id="pf401_font_6_8" d="M.04899597 0H.24398804V.0019989014C.21099854 .0640564 .20399475 .098098758 .20399475 .18118286V.30030824H.269989C.46499635 .30030824 .56799319 .3973236 .56799319 .530365 .56799319 .63739016 .5029907 .7324219 .2849884 .7324219H.04899597V.7304077C.08099365 .66841128 .08898926 .6343994 .08898926 .55137637V.18118286C.08898926 .099090579 .08099365 .0640564 .04899597 .0019989014V0M.2679901 .7124176C.36999513 .7124176 .45199586 .6734009 .45199586 .5283661 .45199586 .42134095 .39898683 .3203125 .2659912 .3203125H.20399475V.7104187C.23599243 .7124176 .2539978 .7124176 .2679901 .7124176Z"/> <path id="pf401_font_6_26" d="M.3789978 .29589845H.1599884L.269989 .5851135 .3789978 .29589845M.1329956 .0019989014C.11199951 .034973146 .085998538 .10295105 .1309967 .21990967L.1519928 .27589417H.3869934L.42799378 .16792298C.45599366 .09396362 .45599366 .030975342 .43899537 .0019989014V0H.6380005V.0019989014C.6029968 .037979127 .5799866 .07595825 .5469971 .16293335L.32798768 .7402344H.30799867L.09298706 .17393494C.06399536 .096954349 .04598999 .051971437-.0020141602 .0019989014V0H.1329956V.0019989014Z"/> <path id="pf401_font_6_9" d="M.28199769 .7124176C.4039917 .7124176 .43998719 .64933779 .43998719 .5582428 .43998719 .46012879 .4079895 .37304688 .28199769 .37304688H.20399475V.7114105C.24299622 .7124176 .2689972 .7124176 .28199769 .7124176M.04899597 0H.24398804V.0019989014C.21099854 .06399536 .20399475 .0980072 .20399475 .18101502V.3530426H.29100038L.47099305 0H.6469879V.0069885256C.59498599 .032989503 .57398989 .054992677 .5309906 .13900757L.4119873 .3720398C.5119934 .404068 .5569916 .4741516 .5569916 .5572357 .5569916 .6623535 .4850006 .7324219 .3039856 .7324219H.04899597V.7304077C.08099365 .6683655 .08898926 .6343231 .08898926 .551239V.18101502C.08898926 .09899902 .08099365 .06399536 .04899597 .0019989014V0Z"/> <path id="pf401_font_6_3" d="M.04899597 0H.32299806C.57899478 0 .72299197 .13204956 .72299197 .36915589 .72299197 .6062622 .57199099 .7363281 .32299806 .7363281 .19099427 .7363281 .17399597 .73231509 .04899597 .73231509V.73031619C.08099365 .67729189 .08898926 .6482849 .08898926 .5782471V.15405274C.08898926 .08403015 .08099365 .055007936 .04899597 .0019989014V0M.31399537 .71632388C.5029907 .71632388 .59599307 .6022644 .59599307 .35514833 .59599307 .13804627 .519989 .024993897 .31498719 .019989014L.20399475 .016998291V.71632388H.31399537Z"/> <path id="pf401_font_6_7" d="M.4059906-.0146484379C.59399417-.0146484379 .7839966 .1532898 .7839966 .36520387 .7839966 .5771179 .59399417 .7470703 .4059906 .7470703 .21798706 .7470703 .02999878 .5771179 .02999878 .36520387 .02999878 .1532898 .21798706-.0146484379 .4059906-.0146484379M.4059906 .005340576C.23399353 .005340576 .15699768 .1592865 .15699768 .36520387 .15699768 .5711212 .23399353 .72706606 .4059906 .72706606 .57899478 .72706606 .6569977 .5711212 .6569977 .36520387 .6569977 .15827942 .57899478 .005340576 .4059906 .005340576Z"/> <path id="pf401_font_6_11" d="M.17799378 .0019989014C.1599884 .053024293 .13999939 .095047 .19898987 .18009949L.30999757 .34118653 .43598939 .13206482C.46699525 .08003235 .47200013 .023010254 .45298768 .0019989014V0H.6859894V.0019989014C.6380005 .03100586 .60598757 .074035648 .5669861 .1390686L.3929901 .426239 .49899293 .57533267C.5469971 .6433716 .59199526 .6893921 .6559906 .730423V.7324219H.48599244V.730423C.5119934 .6793823 .5119934 .6333618 .45498658 .5523071L.3809967 .44625855 .28799439 .6003418C.25698854 .65237429 .2519989 .7094116 .2709961 .730423V.7324219H.037994386V.730423C.085998538 .70140078 .11898804 .65737918 .15699768 .5943451L.29699708 .36120606 .15499878 .15708924C.10598755 .08703613 .067993167 .043014528 .0079956059 .0019989014V0H.17799378V.0019989014Z"/> </defs> <g> <use data-text="&#x2605;" xlink:href="#pf401_font_2_722" transform="matrix(100,0,0,-100,430.85,584.9999)"/> <use data-text="&#x2605;" xlink:href="#pf401_font_2_722" transform="matrix(100,0,0,-100,530.85,584.9999)"/> <use data-text="&#x2605;" xlink:href="#pf401_font_2_722" transform="matrix(100,0,0,-100,630.85,584.9999)"/> <use data-text="&#x2605;" xlink:href="#pf401_font_2_722" transform="matrix(100,0,0,-100,730.85,584.9999)"/> <use data-text="&#x2605;" xlink:href="#pf401_font_2_722" transform="matrix(100,0,0,-100,830.85,584.9999)"/> <use data-text=" " xlink:href="#pf401_font_3_1" transform="matrix(100,0,0,-100,930.85,584.9999)"/> <use data-text="&#x00d7;" xlink:href="#pf401_font_4_1" transform="matrix(100,0,0,-100,957.35,584.9999)"/> <use data-text=" " xlink:href="#pf401_font_5_1" transform="matrix(100,0,0,-100,1004.25,584.9999)"/> <use data-text="P" xlink:href="#pf401_font_6_8" transform="matrix(100,0,0,-100,1027.95,584.9999)"/> <use data-text="A" xlink:href="#pf401_font_6_26" transform="matrix(100,0,0,-100,1078.75,584.9999)"/> <use data-text="R" xlink:href="#pf401_font_6_9" transform="matrix(100,0,0,-100,1142.35,584.9999)"/> <use data-text="A" xlink:href="#pf401_font_6_26" transform="matrix(100,0,0,-100,1205.95,584.9999)"/> <use data-text="D" xlink:href="#pf401_font_6_3" transform="matrix(100,0,0,-100,1269.5499,584.9999)"/> <use data-text="O" xlink:href="#pf401_font_6_7" transform="matrix(100,0,0,-100,1344.85,584.9999)"/> <use data-text="X" xlink:href="#pf401_font_6_11" transform="matrix(100,0,0,-100,1419.75,584.9999)"/> </g></svg></svg></a> · © 2026 PARADOXICA Ltd.</p>
 </footer>
 
 <button class="totop" id="toTop" aria-label="Back to top">
