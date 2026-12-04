@@ -8,6 +8,7 @@ All the icon and name exploration for the first public release, saved 4 December
 - **Colour:** slightly off black on cream first (`#1A1918` on `#FAF5EB`, slash `#B0761A`). Black (`#0B0B0B`) is secondary.
 - **Name:** Combray or Combray Scribe. **Subtitle:** In Search of Lost Time (the dash in "Combray Scribe — In Search of Lost Time" only marks the subtitle). Set in the sans (Graphik), no italics; "Scribe" and the subtitle in gold-brown `#7A5414` on cream, `#D9A93B` on black.
 - **Platforms:** Mac and iOS, one icon. On iOS it is a full-bleed square (the system cuts the corners) with the madeleine about 20% larger than on the Mac plate.
+- **The border is key.** The text mark is always the madeleine inside its rounded-square frame (a stroke in the text colour, never dropped, never filled). The app icon keeps its plate edge too: on cream, where the shadow can't separate it, a thin off-black rim holds the shape.
 - **No colon version.** "In Search of Lost Time" is only ever the subtitle, never joined to the name.
 - **App Store:** name "Combray Scribe"; the subtitle line is a functional one (candidates in `words.html`), with In Search of Lost Time in the lockups.
 - **Keywords** (with the subtitle "Read illegible letters at last", 98/100): `transcribe,handwriting,handwritten,cursive,decipher,genealogy,family,history,old,diary,journal,ocr`. `words.html` rebuilds the list for any subtitle.
