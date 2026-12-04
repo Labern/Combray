@@ -12,10 +12,19 @@ All the icon and name exploration for the first public release, saved 4 December
 - **App Store:** name "Combray Scribe"; the subtitle line is a functional one (candidates in `words.html`), with In Search of Lost Time in the lockups.
 - **Domain:** paradoxica.co.uk only, never paradoxica.uk.
 
+## Current picks (4 December 2026)
+
+1. The R3 text mark on its own: tile + Combray™.
+2. Combray Scribe™ as text at 44, 28 and 20px and in the PARADOX footer line, on black and cream.
+3. Combray with the R3 cream icon (split, sketched and solid), its text mark and footer line, cream first, black second.
+
+The solid madeleine stays in contention for the iOS icon and the small sizes. See `picks.html`.
+
 ## Files
 
 - `combray-icon-cream.svg`, `combray-icon-cream-1024.png`: the locked app icon on the macOS grid (1024 canvas, 824 plate). Concept art, not yet the production icon set.
 - `combray-glyph.svg`: the text-mark glyph, dark on cream.
+- `picks.html`: the current picks on one page.
 - `words.html`: the text marks and lockup with the madeleine, the solid flat madeleine, the iOS icon (default, dark, tinted) and the functional subtitle candidates.
 - `locked.html`: the locked system in every context (lockups, sizes, Dock, Command-Tab, App Store, iPhone home screen).
 - `studio.html`: rounds one to three, every direction (M, T, H, P, R, L, S, Q).
