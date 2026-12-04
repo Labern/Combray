@@ -27,6 +27,7 @@ The solid madeleine stays in contention for the iOS icon and the small sizes. Se
 - `combray-icon-cream.svg`, `combray-icon-cream-1024.png`: the locked app icon on the macOS grid (1024 canvas, 824 plate). Concept art, not yet the production icon set.
 - `combray-glyph.svg`: the text-mark glyph, dark on cream.
 - `final.html`: the final icon beside Combray, Combray Scribe, Combray: In Search of Lost Time and Combray Scribe: In Search of Lost Time.
+- `final-plain.html`: the same four names in one ink (no gold), with the App Store name, subtitle, promotional text, description and keywords.
 - `picks.html`: the current picks on one page.
 - `words.html`: the text marks and lockup with the madeleine, the solid flat madeleine, the iOS icon (default, dark, tinted) and the functional subtitle candidates.
 - `locked.html`: the locked system in every context (lockups, sizes, Dock, Command-Tab, App Store, iPhone home screen).
