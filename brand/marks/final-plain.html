@@ -385,7 +385,7 @@ body.cream header.bar .pdx{color:#1A1918}
 .fin .tag{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#7A5414}
 .fin .L{display:flex;gap:24px;align-items:center;min-width:0}.fin .L .ico{width:118px;height:118px;flex:none}
 .fin .L .n{font-family:var(--sans);font-weight:500;font-size:clamp(26px,2.6vw,38px);line-height:1.1;letter-spacing:-.015em}
-.fin .g,.fin .p .g,.fin .k .g{color:inherit!important}.fin .nw{white-space:nowrap}.fin .L .by{font-size:15px;opacity:.7;margin-top:8px}
+.fin .g,.fin .p .g,.fin .k .g{color:inherit!important}.fin .nw{white-space:nowrap}.fin .stk{display:block;line-height:1.02}.fin .lt{font-weight:300}.fin .sb2{font-family:var(--sans);font-size:clamp(17px,1.6vw,21px);margin-top:8px;opacity:.8}.fin .L .stk{font-size:clamp(32px,3.2vw,46px)}.fin .L .by{font-size:15px;opacity:.7;margin-top:8px}
 .fin .r{font-family:var(--sans);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:900px){.fin .row{grid-template-columns:1fr}.fin .row>div{padding:26px 22px}.fin .L .ico{width:84px;height:84px}}
 .ctx3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -396,7 +396,7 @@ body.cream header.bar .pdx{color:#1A1918}
 <header class="bar"><div class="wrap"><span class="pdx" id="pdxTop"></span><span class="crumb">Combray · final icon</span></div></header>
 
 <main class="wrap">
-  <div class="intro"><h1>The final icon, four names</h1><p>The same four, with no gold in the words: one ink throughout. Under each row is how it reads in the App Store; below, the description.</p></div>
+  <div class="intro"><h1>The final icon, four names</h1><p>No gold in the words: one ink throughout. First, Combray over Scribe with In Search of Lost Time as the subtitle (twice: Scribe at the same weight, then lighter). Then the four from before. Under each row is how it reads in the App Store; below, the description.</p></div>
   <section class="sec" style="border-top:0;padding-top:8px"><div id="fin"></div></section>
   <section class="sec"><div class="lbl">App Store description</div><div id="desc"></div><p style="height:40px"></p></section>
 </main>
@@ -920,13 +920,15 @@ function renderPicks(){
 /* The final icon: the cream madeleine with an off-black rim, so the plate holds its edge on cream. */
 function iconB(d, cls = 'ico'){ return icon(d, cls).replace('stroke="rgba(255,255,255,.12)" stroke-width="2"', 'stroke="rgba(26,25,24,.22)" stroke-width="4"'); }
 const FN = [
+  { n:'Combray / Scribe, subtitle', d:'<span class="stk">Combray<br>Scribe</span>', sub:'In Search of Lost Time', t:'Combray Scribe', sn:'Combray Scribe', ss:'In Search of Lost Time' },
+  { n:'Combray / Scribe, lighter Scribe', d:'<span class="stk">Combray<br><span class="lt">Scribe</span></span>', sub:'In Search of Lost Time', t:'Combray Scribe', sn:'Combray Scribe', ss:'In Search of Lost Time' },
   { n:'Combray', d:'Combray', t:'Combray', sn:'Combray', ss:'Read illegible letters at last' },
   { n:'Combray Scribe', d:'Combray <span class="g">Scribe</span>', t:'Combray Scribe', sn:'Combray Scribe', ss:'Read illegible letters at last' },
   { n:'Combray: In Search of Lost Time', d:'<span class="nw">Combray:</span> <span class="nw">In Search of Lost Time</span>', t:'Combray: In Search of Lost Time', sn:'Combray', ss:'In Search of Lost Time' },
   { n:'Combray Scribe: In Search of Lost Time', d:'<span class="nw">Combray <span class="g">Scribe</span>:</span> <span class="nw">In Search of Lost Time</span>', t:'Combray Scribe: In Search of Lost Time', sn:'Combray Scribe', ss:'In Search of Lost Time' },
 ];
 
-let di = 1; try { const v = localStorage.getItem('combray-desc-name'); if (v !== null && FN[+v]) di = +v; } catch (e) {}
+let di = 0; try { const v = localStorage.getItem('combray-desc-name'); if (v !== null && FN[+v]) di = +v; } catch (e) {}
 function renderDesc(){
   const x = FN[di], nm = x.sn;
   const promo = x.ss === 'In Search of Lost Time' ? 'Read illegible letters at last. Dip the Madeleine in the tea: use Combray to unravel the past.' : 'Dip the Madeleine in the tea: use Combray to unravel the past.';
@@ -945,7 +947,7 @@ document.addEventListener('click', (e) => { const b = e.target.closest('[data-d]
 function renderFinal(){
   document.getElementById('fin').innerHTML = `<div class="fin">` + FN.map((x, i) => `<div class="item"><div class="row">${['p','k'].map(c => { const cut = c === 'p' ? '#FAF5EB' : '#0B0B0B';
     return `<div class="${c}">${c === 'p' ? `<span class="tag" style="color:#1A1918;opacity:.55">${i + 1} · ${x.n}</span>` : `<span class="tag" style="color:#fff;opacity:.5">On black</span>`}
-      <div class="L">${iconB(RC)}<div><div class="n">${x.d}</div><div class="by">by ★★★★★ × PARADOX</div></div></div>
+      <div class="L">${iconB(RC)}<div><div class="n">${x.d}</div>${x.sub ? `<div class="sb2">${x.sub}</div>` : ''}<div class="by">by ★★★★★ × PARADOX</div></div></div>
       <div class="r" style="font-size:24px">${tile(RC, cut)}${x.t}™</div>
       <div class="r" style="font-size:14px;opacity:.85">Made by PARADOX: Focus™, ${tile(RC, cut)}${x.t}™, INT./EXT.™, Usage™</div></div>`; }).join('')}</div>
     <div class="st"><span>App Store</span><b>${x.sn}</b><span>Name ${x.sn.length}/30</span><b>${x.ss}</b><span>Subtitle ${x.ss.length}/30</span>${x.ss === 'In Search of Lost Time' ? '<span>“Read illegible letters at last” moves to the promotional text</span>' : ''}</div></div>`).join('') + `</div>`;
