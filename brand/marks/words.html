@@ -304,6 +304,26 @@ section.group{padding-block:40px 8px}
 .k .L .n .g{color:#D9A93B}.p .L .n .g{color:#7A5414}
 .L .sb{font-family:var(--sans);font-size:clamp(17px,1.8vw,23px);margin-top:6px}.k .L .sb{color:#D9A93B}.p .L .sb{color:#7A5414}
 .sz{display:flex;gap:18px;align-items:flex-end}.sz figure{margin:0;display:grid;justify-items:center;gap:6px}.sz figcaption{font-size:11px;opacity:.6}
+.ion{font-size:13px;color:var(--muted,#8a7f70);margin-top:12px;max-width:72ch;line-height:1.5}
+.ios{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}.ios>div{border-radius:14px;overflow:hidden;min-width:0}
+.home{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 12px;padding:30px 22px;justify-items:center}
+.home.l{background:linear-gradient(160deg,#C9D6E8,#EADFCB)}.home.d{background:linear-gradient(160deg,#141A28,#3A2C22)}
+.home figure,.modes figure{margin:0;display:grid;justify-items:center;gap:7px;width:100%}
+.home svg{width:100%;max-width:74px;height:auto;filter:drop-shadow(0 2px 5px rgba(0,0,0,.2))}
+.home figcaption{font:500 11.5px/1 var(--sans);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);white-space:nowrap}.home.l figcaption{color:#1E1912;text-shadow:none}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.modes>div{display:grid;place-items:center;gap:12px;padding:30px 10px}
+.modes svg{width:100%;max-width:92px;height:auto}.modes>div{min-width:0}.modes figcaption{font:500 12px/1 var(--sans)}
+.modes .m1{background:linear-gradient(160deg,#C9D6E8,#EADFCB);color:#1E1912}.modes .m2{background:linear-gradient(160deg,#0B0E16,#22191A);color:#fff}.modes .m3{background:linear-gradient(160deg,#11161F,#2A2417);color:#fff}
+.ipsz{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:center;padding:20px;background:linear-gradient(160deg,#C9D6E8,#EADFCB);color:#1E1912}.ipsz svg{filter:drop-shadow(0 2px 5px rgba(0,0,0,.18))}.ipsz figure{margin:0;display:grid;justify-items:center;gap:6px}.ipsz figcaption{font-size:11px;opacity:.6}
+.subs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.subs button{all:unset;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:#FAF5EB;color:#1E1912;border:1px solid rgba(30,25,18,.12);border-radius:12px;padding:12px}
+.subs button[aria-pressed=true]{outline:2px solid #B0761A;outline-offset:-1px}.subs button:focus-visible{outline:2px solid #B0761A}
+.subs .ico{width:52px;height:52px}.subs .an{font:600 15px/1.2 var(--sans)}.subs .as2{font-size:13.5px;color:#5b5246;margin-top:2px}.subs .ct{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#2e6b34;margin-top:5px}
+.subs .ct.o{color:#9b2c1f}.sgrp{font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;opacity:.55;margin:22px 0 10px}
+.subhero{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--gold);border-radius:16px;overflow:hidden;margin-bottom:6px}.subhero>div{padding:32px;min-width:0}
+.subhero .p{background:#FAF5EB;color:#1E1912}.subhero .k{background:#000;color:#fff}
+.L .fn{font-family:var(--sans);font-size:clamp(14px,1.3vw,16px);opacity:.78;margin-top:8px}
+@media (max-width:900px){.ios,.subs,.subhero{grid-template-columns:1fr}}
 .L .by{font-size:clamp(15px,1.5vw,19px);opacity:.7;margin-top:10px}
 .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .strip>div{border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
@@ -314,10 +334,12 @@ section.group{padding-block:40px 8px}
 <header class="bar"><div class="wrap"><span class="pdx" id="pdxTop"></span><span class="crumb">Combray · words with the madeleine</span></div></header>
 
 <main class="wrap">
-  <div class="intro"><h1>Combray Scribe</h1><p>The same words, now with the madeleine as the graphical icon too, dark on cream. Below: the madeleine once without the sketch-to-solid split, solid all the way across on a flat plate.</p></div>
+  <div class="intro"><h1>Combray Scribe</h1><p>The madeleine as the graphical icon, dark on cream. In Search of Lost Time is only ever the subtitle; the colon version is gone. Below: the solid madeleine, the same icon on iPhone, and subtitles that say what the app does.</p></div>
   <section class="sec" style="border-top:0;padding-top:8px"><div id="fr"></div></section>
   <section class="sec"><div class="lbl">Dock, Command-Tab and App Store</div><div id="ctx"></div></section>
-  <section class="sec"><div class="lbl">The madeleine, solid, flat</div><div id="solid"></div><p style="height:40px"></p></section>
+  <section class="sec"><div class="lbl">The madeleine, solid, flat</div><div id="solid"></div></section>
+  <section class="sec"><div class="lbl">As an iOS app</div><div id="ios"></div><p class="ion">On iPhone the icon is a full-bleed square; iOS cuts the corners, so the madeleine is drawn about 20% larger. iOS 18 and later also asks for a dark and a tinted version, shown on the right.</p></section>
+  <section class="sec"><div class="lbl">A subtitle that says what it does</div><p class="ion" style="margin:0 0 16px">The App Store gives one subtitle line, 30 characters, and Apple searches it. Tap one to see it in the lockup and on the store.</p><div id="subs"></div><p style="height:40px"></p></section>
 </main>
 
 <div class="proof" id="proof" hidden></div>
@@ -812,8 +834,7 @@ function render(){
   document.getElementById('fr').innerHTML = `<div class="fr">${['k','p'].map(c => { const cut = c === 'k' ? '#000' : '#FAF5EB';
     return `<div class="${c}"><div class="ul">Text</div>${[44,28,20].map(px => `<div class="r" style="font-size:${px}px">${TM(cut)}</div>`).join('')}
       <div class="r" style="font-size:15px;opacity:.85">Made by PARADOX: Focus™, ${TM(cut)}, INT./EXT.™, Usage™</div>
-      <div class="ul" style="margin-top:14px">Lockup</div><div class="L">${icon(RC)}<div><div class="n">${NAME}</div><div class="by">by ★★★★★ × PARADOX</div></div></div>
-      <div class="ul" style="margin-top:14px">Lockup, subtitle</div><div class="L">${icon(RC)}<div><div class="n">${SUBN}</div><div class="sb">In Search of Lost Time</div><div class="by">by ★★★★★ × PARADOX</div></div></div>
+      <div class="ul" style="margin-top:14px">Lockup</div><div class="L">${icon(RC)}<div><div class="n">${SUBN}</div><div class="sb">In Search of Lost Time</div><div class="by">by ★★★★★ × PARADOX</div></div></div>
       <div class="r" style="font-size:22px">${TM(cut)}</div></div>`; }).join('')}</div>`;
   const grey = (c) => `<svg viewBox="0 0 1024 1024"><path d="${SQ}" fill="${c}"/></svg>`;
   const shelf = (dark) => `<div class="dockbar ${dark ? 'd' : 'l'}" style="border-radius:0"><div class="shelf">${dockSlot(grey(dark ? '#3A3F4B' : '#fff'))}${dockSlot(grey('#2F6FED'))}${dockSlot(icon(RC,''), true)}${dockSlot(grey(dark ? '#E8E8EA' : '#D9DCE1'))}${dockSlot(grey(dark ? '#1DB954' : '#FF9F0A'))}</div></div>`;
@@ -826,6 +847,47 @@ function render(){
       ${[44,20].map(px => `<div class="r" style="font-size:${px}px">${TM(cut, RS)}</div>`).join('')}
       <div class="sz">${[128,64,32,16].map(px => `<figure>${iconFlat(RS,'').replace('<svg ', `<svg width="${px}" height="${px}" `)}<figcaption>${px}</figcaption></figure>`).join('')}</div></div>`; }).join('')}</div>`;
 }
+
+
+/* The solid madeleine in any colours, for iOS. */
+const solidArt = (ink, cut, slash, k = 6.4) => (u) => `<g ${place(512,520,k)}><path d="${MP}" fill="${ink}"/>${fan(`stroke="${cut}" stroke-width="2.6"`)}<path d="${SL}" stroke="${slash}" stroke-width="1.4" stroke-linecap="round"/></g>`;
+function iosIcon(bg, art){ const u = uid();
+  return `<svg viewBox="0 0 1024 1024" role="img" aria-label="Combray Scribe iOS icon"><defs><clipPath id="${u}i"><rect width="1024" height="1024" rx="229"/></clipPath></defs><g clip-path="url(#${u}i)">${bg}<g transform="translate(512 512) scale(1.2) translate(-512 -516)">${art(u)}</g></g></svg>`; }
+const IOS = {
+  light: () => iosIcon('<rect width="1024" height="1024" fill="#FAF5EB"/>', solidArt('#1E1912', '#FAF5EB', '#B0761A')),
+  dark: () => iosIcon('<rect width="1024" height="1024" fill="#14110C"/>', solidArt('#F1E8D6', '#14110C', '#D9A93B')),
+  tint: () => iosIcon('<rect width="1024" height="1024" fill="#1A1A1A"/>', solidArt('#E9C46A', '#1A1A1A', '#E9C46A')),
+};
+const iosGrey = (c) => `<svg viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="229" fill="${c}"/></svg>`;
+function renderIOS(){
+  const cols = ['#34C759','#0A84FF','#FF9F0A','#FFFFFF','#5E5CE6','#FF375F','#8E8E93','#E5E5EA'];
+  const home = (k) => `<div class="home ${k}">` + cols.map((c, i) => `<figure>${i === 5 ? (k === 'l' ? IOS.light() : IOS.dark()) : iosGrey(k === 'd' && c === '#FFFFFF' ? '#2C2C2E' : c)}<figcaption>${i === 5 ? 'Combray' : '&nbsp;'}</figcaption></figure>`).join('') + `</div>`;
+  const ip = (px) => `<figure>${IOS.light().replace('<svg ', `<svg width="${px}" height="${px}" `)}<figcaption>${px}</figcaption></figure>`;
+  document.getElementById('ios').innerHTML = `<div class="ios"><div>${home('l')}${home('d')}</div><div style="display:grid;grid-template-rows:auto 1fr">
+    <div class="modes"><div class="m1"><figure>${IOS.light()}<figcaption>Default</figcaption></figure></div><div class="m2"><figure>${IOS.dark()}<figcaption>Dark</figcaption></figure></div><div class="m3"><figure>${IOS.tint()}<figcaption>Tinted</figcaption></figure></div></div>
+    <div class="ipsz">${[120,87,60,40].map(ip).join('')}</div></div></div>`;
+}
+
+/* Subtitles that say what it does. [text, group]. */
+const SUBS = [
+  ['Read illegible letters at last', 'Plain'], ['Transcribe illegible letters', 'Plain'], ['Transcribe handwritten letters', 'Plain'],
+  ['Read any handwritten letter', 'Plain'], ['Illegible letters, transcribed', 'Plain'], ['Handwriting, transcribed', 'Plain'],
+  ['Faded letters, finally legible', 'With "finally"'], ['Old letters, finally readable', 'With "finally"'], ['Finally read your old letters', 'With "finally"'],
+  ['Letters you can’t read, read', 'Clever'], ['Read the unreadable', 'Clever'], ['Every faded word, recovered', 'Clever'],
+  ['Transcribe illegible handwritten letters, finally', 'Longer: website and promotional text'],
+  ['Finally read the letters no one else could', 'Longer: website and promotional text'],
+  ['The letters you could never read, read at last', 'Longer: website and promotional text'],
+];
+let si = 0; try { const v = localStorage.getItem('combray-sub'); if (v !== null && SUBS[+v]) si = +v; } catch (e) {}
+function renderSubs(){
+  const cur = SUBS[si][0];
+  const lk = (c) => `<div class="${c}"><div class="L">${c === 'p' ? iconFlat(RS) : iconFlat(RS)}<div><div class="n">${SUBN}</div><div class="sb">In Search of Lost Time</div><div class="fn">${cur}</div><div class="by">by ★★★★★ × PARADOX</div></div></div></div>`;
+  const groups = [...new Set(SUBS.map(x => x[1]))];
+  document.getElementById('subs').innerHTML = `<div class="subhero">${lk('p')}${lk('k')}</div>` + groups.map(g => `<div class="sgrp">${g}</div><div class="subs">` +
+    SUBS.map((x, i) => [x, i]).filter(([x]) => x[1] === g).map(([x, i]) => { const n = x[0].length, over = n > 30;
+      return `<button data-s="${i}" aria-pressed="${i === si}">${iconFlat(RS)}<div><div class="an">Combray Scribe</div><div class="as2">${x[0]}</div><div class="ct${over ? ' o' : ''}">${over ? `${n} characters · too long for the App Store subtitle` : `Subtitle ${n}/30`}</div></div></button>`; }).join('') + `</div>`).join('');
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (!b) return; si = +b.dataset.s; try { localStorage.setItem('combray-sub', si); } catch (x) {} renderSubs(); });
 
 /* Name candidates: [descriptor, why, App Store subtitle, note]. Shown with R3. */
 const NAMES = {
@@ -905,5 +967,5 @@ if (0) document.getElementById('copy2').addEventListener('click', () => {
   try { navigator.clipboard.writeText(t).then(() => done('Copied: ' + t), () => done(t)); } catch (e) { done(t); }
 });
 document.getElementById('pdxTop').innerHTML = pdx();
-render();
+render(); renderIOS(); renderSubs();
 </script>

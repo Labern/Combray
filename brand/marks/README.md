@@ -8,13 +8,15 @@ All the icon and name exploration for the first public release, saved 4 December
 - **Colour:** dark on cream first (`#1E1912` on `#FAF5EB`, slash `#B0761A`). Black (`#0B0B0B`) is secondary.
 - **Name:** Combray or Combray Scribe. **Subtitle:** In Search of Lost Time (the dash in "Combray Scribe — In Search of Lost Time" only marks the subtitle). Set in the sans (Graphik), no italics; "Scribe" and the subtitle in gold-brown `#7A5414` on cream, `#D9A93B` on black.
 - **Platforms:** Mac and iOS, one icon. On iOS it is a full-bleed square (the system cuts the corners) with the madeleine about 20% larger than on the Mac plate.
-- **App Store:** name "Combray Scribe" (14/30), subtitle "In Search of Lost Time" (22/30).
+- **No colon version.** "In Search of Lost Time" is only ever the subtitle, never joined to the name.
+- **App Store:** name "Combray Scribe"; the subtitle line is a functional one (candidates in `words.html`), with In Search of Lost Time in the lockups.
+- **Domain:** paradoxica.co.uk only, never paradoxica.uk.
 
 ## Files
 
 - `combray-icon-cream.svg`, `combray-icon-cream-1024.png`: the locked app icon on the macOS grid (1024 canvas, 824 plate). Concept art, not yet the production icon set.
 - `combray-glyph.svg`: the text-mark glyph, dark on cream.
-- `words.html`: the front-runner text marks and lockups with the madeleine as the app icon, plus the solid, flat madeleine.
+- `words.html`: the text marks and lockup with the madeleine, the solid flat madeleine, the iOS icon (default, dark, tinted) and the functional subtitle candidates.
 - `locked.html`: the locked system in every context (lockups, sizes, Dock, Command-Tab, App Store, iPhone home screen).
 - `studio.html`: rounds one to three, every direction (M, T, H, P, R, L, S, Q).
 - `shortlist.html`: the picks, the real-handwriting letters, the quill and nib, Combray / Combray, and names.
