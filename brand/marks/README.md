@@ -2,35 +2,23 @@
 
 All the icon and name exploration for the first public release, saved 4 December 2026.
 
-## First pick (4 December 2026)
+## Certain
 
-- **App Store name:** Combray (7/30).
-- **Subtitle:** In Search of Lost Time (22/30).
-- **Promotional text:** Read illegible letters at last. Dip the Madeleine in the tea: use Combray to unravel the past. (94/170)
-- **Keywords** (they do the search work, 100/100): `transcribe,handwriting,cursive,decipher,illegible,letters,read,genealogy,family,history,old,ocr,scan`
-- **Description** (3,148/4,000): Labern's opening section (being rewritten; up to about 1,540 characters fits), then HOW IT WORKS (a technical walk-through: capture, transcription with Claude, the structured record, checking, the archive, the account), then USE CASES. Screenshots come from the next version. Ready to paste: `app-store-description.txt`.
-- **Icon shortlist:** as it was (no border), B or D. The text presentation (tile + Combray™) is the strongest part of the system.
-- **Words in one ink**, no gold; the gold is only the slash in the icon.
-
-## Locked
-
-- **Mark:** the R3 madeleine (the "half-set, upright" madeleine): sketched in ink on the left of an upright gold slash, solid on the right with the fan cut out. It is used both as the app icon and as the text mark beside the name.
-- **Colour:** slightly off black on cream first (`#1A1918` on `#FAF5EB`, slash `#B0761A`). Black (`#0B0B0B`) is secondary.
-- **Name:** Combray or Combray Scribe. **Subtitle:** In Search of Lost Time (the dash in "Combray Scribe — In Search of Lost Time" only marks the subtitle). Set in the sans (Graphik), no italics; "Scribe" and the subtitle in gold-brown `#7A5414` on cream, `#D9A93B` on black.
-- **Platforms:** Mac and iOS, one icon. On iOS it is a full-bleed square (the system cuts the corners) with the madeleine about 20% larger than on the Mac plate.
-- **The border is key.** The text mark is always the madeleine inside its rounded-square frame (a stroke in the text colour, never dropped, never filled). The app icon keeps its plate edge too: on cream, where the shadow can't separate it, a thin off-black rim holds the shape.
-- **No colon version.** "In Search of Lost Time" is only ever the subtitle, never joined to the name.
-- **App Store:** name "Combray Scribe"; the subtitle line is a functional one (candidates in `words.html`), with In Search of Lost Time in the lockups.
-- **Keywords** (with the subtitle "Read illegible letters at last", 98/100): `transcribe,handwriting,handwritten,cursive,decipher,genealogy,family,history,old,diary,journal,ocr`. `words.html` rebuilds the list for any subtitle.
+- **The text presentation.** The R3 madeleine glyph inside its rounded-square border, beside the name, in the sans (Graphik), no italics, with ™: `[tile] Combray™`. Off black on cream (`#1A1918` on `#FAF5EB`), white on black (`#0B0B0B`). The border is never dropped and never filled. This is the one settled part of the system; everything below is still open.
 - **Domain:** paradoxica.co.uk only, never paradoxica.uk.
 
-## Current picks (4 December 2026)
+## Open (current leanings, not decided)
 
-1. The R3 text mark on its own: tile + Combray™.
-2. Combray Scribe™ as text at 44, 28 and 20px and in the PARADOX footer line, on black and cream.
-3. Combray with the R3 cream icon (split, sketched and solid), its text mark and footer line, cream first, black second.
+- **Graphical icon:** as it was (no border), B (lighter solid edge) or D (the text mark enlarged). See `icon-picks.html`.
+- **Name:** Combray is the first pick, Combray Scribe the alternative. In Search of Lost Time is only ever the subtitle, never joined with a colon.
+- **Words in one ink**, no gold; the gold is only the slash in the icon.
+- **App Store name:** Combray (7/30). **Subtitle:** In Search of Lost Time (22/30).
+- **Promotional text:** Read illegible letters at last. Dip the Madeleine in the tea: use Combray to unravel the past. (94/170)
+- **Keywords** (they do the search work, 100/100): `transcribe,handwriting,cursive,decipher,illegible,letters,read,genealogy,family,history,old,ocr,scan`
+- **Description** (3,148/4,000): Labern's opening section (being rewritten; up to about 1,540 characters fits), then HOW IT WORKS, then USE CASES. Screenshots come from the next version. Ready to paste: `app-store-description.txt`.
+- **Platforms:** Mac and iOS, one icon. On iOS it is a full-bleed square (the system cuts the corners) with the madeleine about 20% larger than on the Mac plate.
 
-The solid madeleine stays in contention for the iOS icon and the small sizes. See `picks.html`.
+Superseded along the way: gold "Scribe", the colon names, and a functional App Store subtitle (its words moved to the keywords and promotional text).
 
 ## Files
 
