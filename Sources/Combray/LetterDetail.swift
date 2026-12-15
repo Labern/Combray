@@ -55,7 +55,7 @@ struct ExplainerView: View {
                     Label("Sign in with Claude", systemImage: "person.crop.circle")
                 }
                 .buttonStyle(BigButtonStyle(filled: false))
-                .tip("Connect your Claude account to transcribe.")
+                .tip("Optional: letters are read on this Mac. Connect Claude for the most accurate readings.")
             }
             Spacer(minLength: 0)
         }
