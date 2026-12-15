@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Combray Trainer</title>
+<style>
+  :root { --bg:#faf8f4; --ink:#1f1c18; --faint:#7a7268; --line:#e4ded4; --accent:#8a5a2b; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1b1916; --ink:#ece6dc; --faint:#9a9286; --line:#34302a; --accent:#d29a5f; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 -apple-system, system-ui, sans-serif; }
+  main { max-width:1400px; margin:0 auto; padding:28px 32px 60px; }
+  h1 { font:600 26px Georgia, serif; margin:0 0 20px; }
+  .bar { display:flex; gap:12px; flex-wrap:wrap; align-items:center; padding:16px; border:1px solid var(--line); border-radius:12px; }
+  select, button { font:inherit; padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--ink); }
+  button.go { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.45; cursor:default; }
+  .sep { width:1px; align-self:stretch; background:var(--line); margin:0 6px; }
+  #log { margin-top:16px; height:220px; overflow:auto; background:rgba(0,0,0,.04); border-radius:10px; padding:12px;
+         font:12.5px/1.45 ui-monospace, Menlo, monospace; white-space:pre-wrap; }
+  .status { color:var(--faint); font-size:13px; margin-top:8px; }
+  .result { margin-top:28px; border-top:1px solid var(--line); padding-top:18px; }
+  .result h2 { font:600 18px Georgia, serif; margin:0 0 10px; }
+  .cols { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
+  .col h3 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--faint); margin:0 0 6px; }
+  .col pre { margin:0; white-space:pre-wrap; font:14px/1.55 Georgia, serif; padding:14px; border:1px solid var(--line); border-radius:10px; min-height:100%; }
+  del { color:#b03a2e; text-decoration:none; background:rgba(176,58,46,.12); }
+</style></head>
+<body><main>
+<h1>Combray Trainer</h1>
+<div class="bar">
+  <label>Letter <select id="letter"></select></label>
+  <label>Model <select id="size"><option value="2b">Qwen3-VL 2B</option><option value="8b">Qwen3-VL 8B</option></select></label>
+  <button class="go" id="ab">Run A/B test</button>
+  <span class="sep"></span>
+  <button class="go" id="train">Train on my letters</button>
+  <button id="stop">Stop</button>
+</div>
+<div class="status" id="status">Idle.</div>
+<div id="log"></div>
+<div id="results"></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+// Mark words in `text` that don't appear at the same spot in `ref` (simple word-level LCS diff).
+function diff(text, ref) {
+  const a = text.split(/(\s+)/), b = ref.split(/\s+/).filter(Boolean), aw = a.filter((t,i) => i % 2 === 0);
+  const n = aw.length, m = b.length, L = Array.from({length:n+1}, () => new Uint16Array(m+1));
+  for (let i = n-1; i >= 0; i--) for (let j = m-1; j >= 0; j--)
+    L[i][j] = aw[i] === b[j] ? L[i+1][j+1] + 1 : Math.max(L[i+1][j], L[i][j+1]);
+  const keep = new Set(); for (let i = 0, j = 0; i < n && j < m;)
+    if (aw[i] === b[j]) { keep.add(i); i++; j++; } else if (L[i+1][j] >= L[i][j+1]) i++; else j++;
+  let w = 0; return a.map((t,i) => i % 2 ? t : (keep.has(w++) || !t ? esc(t) : `<del>${esc(t)}</del>`)).join('');
+}
+async function refresh() {
+  const s = await (await fetch('/status')).json();
+  $('status').textContent = s.name ? (s.running ? 'Running: ' : 'Last run: ') + s.name : 'Idle.';
+  const log = $('log'), atEnd = log.scrollTop + log.clientHeight >= log.scrollHeight - 8;
+  log.textContent = s.log.join('\n'); if (atEnd) log.scrollTop = log.scrollHeight;
+  for (const b of ['ab','train']) $(b).disabled = s.running;
+  if (refresh.wasRunning && !s.running) loadResults(); refresh.wasRunning = s.running;
+}
+async function loadResults() {
+  const rs = await (await fetch('/results')).json();
+  $('results').innerHTML = rs.map(r => {
+    const ref = r.corrected || r.opus;
+    return `<div class="result"><h2>Letter ${r.letter} · Opus vs ${esc(r.engine)} · ${r.pages} page(s), ${r.seconds}s locally</h2>
+      <div class="cols">
+        <div class="col"><h3>Opus (stored reading)</h3><pre>${diff(r.opus, ref)}</pre></div>
+        <div class="col"><h3>${esc(r.engine)} (on this Mac)</h3><pre>${diff(r.local, ref)}</pre></div>
+        <div class="col"><h3>Your corrected text</h3><pre>${esc(ref)}</pre></div>
+      </div></div>`;
+  }).join('') || '<p class="status">No results yet. Run an A/B test.</p>';
+}
+const post = url => fetch(url, {method:'POST'}).then(refresh);
+$('ab').onclick = () => post(`/ab?letter=${$('letter').value}&size=${$('size').value}`);
+$('train').onclick = () => post(`/train?size=${$('size').value}`);
+$('stop').onclick = () => post('/stop');
+fetch('/letters').then(r => r.json()).then(ls => $('letter').innerHTML =
+  ls.map(l => `<option value="${l.number}">#${l.number} · ${esc(l.title)}</option>`).join(''));
+loadResults(); refresh(); setInterval(refresh, 1000);
+</script>
+</main></body></html>
