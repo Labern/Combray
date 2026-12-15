@@ -4,8 +4,8 @@ import UniformTypeIdentifiers
 import CombrayCore
 
 /// Which model transcribes. "Automatic" uses the best model your plan allows (Opus, falling back to
-/// Sonnet if your account can't use Opus); the others force a choice. "On this Mac" never calls
-/// Claude — and it's what every option falls back to when no Claude account or key is set up.
+/// Sonnet if your account can't use Opus); the others force a choice. "On this Mac" is opt-in and
+/// never calls Claude.
 enum TranscriptionModel: String, CaseIterable, Identifiable {
     case auto, best, fast, onDevice
     var id: String { rawValue }
@@ -440,7 +440,11 @@ final class ArchiveController: ObservableObject {
     }
 
     func transcribe(letterId: String) async {
-        let onDevice = transcriptionModel == .onDevice || !Keychain.hasCredential()
+        let onDevice = transcriptionModel == .onDevice
+        guard onDevice || Keychain.hasCredential() else {
+            errorText = "Sign in to Claude first (or add an API key in Settings)."
+            return
+        }
         let pageList = (try? archive.pages(forLetterId: letterId)) ?? []
         let urls = pageList.map { images.url(for: $0) }
         guard !urls.isEmpty else { errorText = "This letter has no page images."; return }
