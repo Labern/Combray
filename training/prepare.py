@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Turn the Combray export into an mlx-vlm training set: one example per PAGE.
-Label = your corrected text when you've edited it, otherwise Opus's reading. Multi-page letters are
+Label = ONLY the text you confirmed on the trainer page's Correct tab (labels.json); unconfirmed
+letters are skipped. Multi-page letters are
 split per page only when the text has one blank-line-separated block per page; otherwise the letter
 is kept as one multi-image example. Pages are pre-shrunk to 1344 px (the best size in the benchmark).
 Holds out ~15% of letters (whole letters, never split) for evaluate.py.
@@ -29,18 +30,23 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--export", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--labels", type=Path, default=Path.home() / "combray-train/labels.json")
     ap.add_argument("--holdout", type=float, default=0.15)
     a = ap.parse_args()
     (a.out / "pages").mkdir(parents=True, exist_ok=True)
     rows = [json.loads(l) for l in open(a.export / "dataset.jsonl")]
-    rows = [r for r in rows if r["images"] and (r["corrected"] or r["opus"])]
+    labels = json.loads(a.labels.read_text()) if a.labels.exists() else {}
+    rows = [{**r, "corrected": labels[str(r["number"])]["text"]} for r in rows
+            if r["images"] and str(r["number"]) in labels]
+    if not rows:
+        raise SystemExit("No confirmed letters yet: open the Correct tab, fix each reading, press Confirm.")
     random.Random(0).shuffle(rows)
     n_hold = max(1, round(len(rows) * a.holdout)) if len(rows) > 1 else 0
     held, train = rows[:n_hold], rows[n_hold:]
 
     examples = []
     for r in train:
-        text = (r["corrected"] or r["opus"]).strip()
+        text = r["corrected"].strip()
         imgs = [shrink(a.export / p, a.out / "pages" / Path(p).with_suffix(".jpg").name) for p in r["images"]]
         blocks = [b for b in text.split("\n\n") if b.strip()]
         if len(imgs) > 1 and len(blocks) == len(imgs):

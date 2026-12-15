@@ -19,21 +19,57 @@
   .cols { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
   .col h3 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--faint); margin:0 0 6px; }
   .col pre { margin:0; white-space:pre-wrap; font:14px/1.55 Georgia, serif; padding:14px; border:1px solid var(--line); border-radius:10px; min-height:100%; }
+  .tabs { display:flex; gap:6px; margin-bottom:18px; }
+  .tabs button { border-radius:999px; padding:7px 16px; cursor:pointer; }
+  .tabs button.on { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .fix { display:grid; grid-template-columns:240px 1fr 1fr; gap:18px; align-items:start; }
+  .list { border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .list div { padding:10px 12px; border-bottom:1px solid var(--line); cursor:pointer; }
+  .list div.sel { background:rgba(138,90,43,.12); }
+  .chip { display:inline-block; font-size:11px; padding:1px 8px; border-radius:999px; margin-top:4px; border:1px solid var(--line); color:var(--faint); }
+  .chip.ok { background:#2f7d4a; border-color:#2f7d4a; color:#fff; }
+  .chip.cb { border-color:var(--accent); color:var(--accent); }
+  .photos { max-height:78vh; overflow:auto; border:1px solid var(--line); border-radius:12px; }
+  .photos img { width:100%; display:block; cursor:zoom-in; }
+  .photos img.big { width:200%; cursor:zoom-out; }
+  textarea { width:100%; box-sizing:border-box; height:70vh; font:15px/1.6 Georgia, serif; padding:14px; border:1px solid var(--line);
+             border-radius:12px; background:transparent; color:var(--ink); resize:vertical; }
+  .row { display:flex; gap:10px; margin-top:10px; align-items:center; }
+  .hint { color:var(--faint); font-size:13px; }
   del { color:#b03a2e; text-decoration:none; background:rgba(176,58,46,.12); }
 </style></head>
 <body><main>
 <h1>Combray Trainer</h1>
+<div class="tabs"><button id="tFix" class="on">1 · Correct the readings</button><button id="tRun">2 · Test &amp; train</button></div>
+<section id="vFix">
+  <p class="hint" id="fixCount"></p>
+  <div class="fix">
+    <div class="list" id="fixList"></div>
+    <div class="photos" id="photos"></div>
+    <div>
+      <textarea id="text" spellcheck="false"></textarea>
+      <div class="row">
+        <button class="go" id="confirm">Confirm</button>
+        <button id="useOpus">Reset to Opus</button>
+        <button id="unconfirm">Unconfirm</button>
+        <span class="hint" id="saved"></span>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="vRun" hidden>
 <div class="bar">
   <label>Letter <select id="letter"></select></label>
   <label>Model <select id="size"><option value="2b">Qwen3-VL 2B</option><option value="8b">Qwen3-VL 8B</option></select></label>
   <button class="go" id="ab">Run A/B test</button>
   <span class="sep"></span>
-  <button class="go" id="train">Train on my letters</button>
+  <button class="go" id="train">Train on my confirmed letters</button>
   <button id="stop">Stop</button>
 </div>
 <div class="status" id="status">Idle.</div>
 <div id="log"></div>
 <div id="results"></div>
+</section>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -52,7 +88,7 @@ async function refresh() {
   $('status').textContent = s.name ? (s.running ? 'Running: ' : 'Last run: ') + s.name : 'Idle.';
   const log = $('log'), atEnd = log.scrollTop + log.clientHeight >= log.scrollHeight - 8;
   log.textContent = s.log.join('\n'); if (atEnd) log.scrollTop = log.scrollHeight;
-  for (const b of ['ab','train']) $(b).disabled = s.running;
+  $('ab').disabled = s.running; $('train').disabled = s.running || !all.some(l => l.confirmed);
   if (refresh.wasRunning && !s.running) loadResults(); refresh.wasRunning = s.running;
 }
 async function loadResults() {
@@ -71,8 +107,36 @@ const post = url => fetch(url, {method:'POST'}).then(refresh);
 $('ab').onclick = () => post(`/ab?letter=${$('letter').value}&size=${$('size').value}`);
 $('train').onclick = () => post(`/train?size=${$('size').value}`);
 $('stop').onclick = () => post('/stop');
-fetch('/letters').then(r => r.json()).then(ls => $('letter').innerHTML =
-  ls.map(l => `<option value="${l.number}">#${l.number} · ${esc(l.title)}</option>`).join(''));
+let all = [], cur = null;
+const tab = fix => { $('vFix').hidden = !fix; $('vRun').hidden = fix; $('tFix').classList.toggle('on', fix); $('tRun').classList.toggle('on', !fix); };
+$('tFix').onclick = () => tab(true); $('tRun').onclick = () => tab(false);
+function chip(l) {
+  return l.confirmed != null ? '<span class="chip ok">Confirmed</span>'
+       : l.correctedInCombray ? '<span class="chip cb">Corrected in Combray</span>' : '<span class="chip">Opus only</span>';
+}
+function drawList() {
+  const n = all.filter(l => l.confirmed != null).length;
+  $('fixCount').textContent = `${n} of ${all.length} letters confirmed. Training uses only confirmed letters: read the photo, fix the text, press Confirm.`;
+  $('fixList').innerHTML = all.map(l => `<div data-n="${l.number}" class="${cur && cur.number === l.number ? 'sel' : ''}">
+      <b>#${l.number}</b> ${esc(l.title)}<br>${chip(l)}</div>`).join('');
+  for (const d of $('fixList').children) d.onclick = () => pick(+d.dataset.n);
+}
+function pick(n) {
+  cur = all.find(l => l.number === n); drawList(); $('saved').textContent = '';
+  $('text').value = cur.confirmed ?? (cur.correctedInCombray ? cur.combray : cur.opus);
+  $('photos').innerHTML = Array.from({length: cur.pages}, (_, i) => `<img src="/page?letter=${n}&i=${i}" alt="page ${i + 1}">`).join('');
+  for (const img of $('photos').children) img.onclick = () => img.classList.toggle('big');
+}
+async function loadLetters(keep) {
+  all = await (await fetch('/letters')).json();
+  $('letter').innerHTML = all.map(l => `<option value="${l.number}">#${l.number} · ${esc(l.title)}</option>`).join('');
+  if (all.length) pick(keep ?? all[0].number); else drawList();
+}
+$('confirm').onclick = async () => { await fetch(`/label?letter=${cur.number}`, {method:'POST', body:$('text').value});
+  await loadLetters(cur.number); $('saved').textContent = 'Saved as a training label.'; };
+$('useOpus').onclick = () => { $('text').value = cur.opus; };
+$('unconfirm').onclick = async () => { await fetch(`/unlabel?letter=${cur.number}`, {method:'POST'}); await loadLetters(cur.number); };
+loadLetters();
 loadResults(); refresh(); setInterval(refresh, 1000);
 </script>
 </main></body></html>

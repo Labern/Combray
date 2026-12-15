@@ -17,7 +17,9 @@ def letter(number):
     L = db.execute("SELECT * FROM letter WHERE number = ?", (number,)).fetchone()
     imgs = [ROOT / p["imagePath"] for p in
             db.execute("SELECT imagePath FROM page WHERE letterId = ? ORDER BY pageIndex", (L["id"],))]
-    return imgs, L["aiTranscription"] or "", L["transcription"] or ""
+    labels = Path.home() / "combray-train/labels.json"   # your confirmed text wins when there is one
+    confirmed = json.loads(labels.read_text()).get(str(number), {}).get("text") if labels.exists() else None
+    return imgs, L["aiTranscription"] or "", confirmed or L["transcription"] or ""
 
 def read_pages(model, processor, imgs):
     from mlx_vlm import generate

@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 git pull -q origin claude/project-thread-6sovd1 || echo "(couldn't update — using the local copy)"
 [ -d .venv ] || python3 -m venv .venv
 source .venv/bin/activate
-pip install -q --upgrade mlx-vlm ocrmac datasets pillow
+pip install -q --upgrade mlx-vlm ocrmac datasets pillow pillow-heif
 cd training
 (sleep 1.5; open http://127.0.0.1:8765) &
 exec python3 server.py
