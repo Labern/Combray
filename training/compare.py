@@ -20,6 +20,7 @@ LOCAL_MODEL = "mlx-community/Qwen3-VL-2B-Instruct-4bit"
 
 def cer(hyp, ref):
     if not ref: return None
+    hyp, ref = " ".join(hyp.split()), " ".join(ref.split())   # score the reading, not the line wrapping
     prev = list(range(len(ref) + 1))
     for i, h in enumerate(hyp, 1):
         cur = [i]
@@ -57,7 +58,11 @@ def qwen(imgs):
     ask = PROMPT + "\n\nReturn ONLY the transcription text, nothing else."
     prompt = apply_chat_template(processor, model.config, ask, num_images=len(imgs))
     out = generate(model, processor, prompt, [str(p) for p in imgs], max_tokens=4000, verbose=False)
-    return getattr(out, "text", out).strip()
+    text = getattr(out, "text", out).strip()
+    try:    # it often answers in the JSON schema anyway — keep just the reading
+        return json.loads(text.removeprefix("```json").removesuffix("```"))["transcription"]
+    except (ValueError, KeyError, TypeError):
+        return text
 
 def vision(imgs):
     from ocrmac import ocrmac
