@@ -62,7 +62,13 @@ class H(BaseHTTPRequestHandler):
     def send(self, body, ctype="application/json"):
         b = body.encode() if isinstance(body, str) else body
         self.send_response(200); self.send_header("content-type", ctype); self.end_headers(); self.wfile.write(b)
+    def local(self):   # only this page may drive the trainer: blocks DNS rebinding and other sites' requests
+        hosts = {"127.0.0.1:8765", "localhost:8765"}
+        origin = self.headers.get("origin")
+        if self.headers.get("host") in hosts and (origin is None or origin.split("//")[-1] in hosts): return True
+        self.send_error(403); return False
     def do_GET(self):
+        if not self.local(): return
         u = urlparse(self.path); q = {k: v[0] for k, v in parse_qs(u.query).items()}
         if u.path == "/": return self.send((HERE / "trainer.html").read_text(), "text/html; charset=utf-8")
         if u.path == "/letters": return self.send(json.dumps(letters()))
@@ -76,6 +82,7 @@ class H(BaseHTTPRequestHandler):
             return self.send(json.dumps([json.loads(f.read_text()) for f in files]))
         self.send_error(404)
     def do_POST(self):
+        if not self.local(): return
         u = urlparse(self.path); q = {k: v[0] for k, v in parse_qs(u.query).items()}
         size = q.get("size", "2b")
         if u.path == "/label":   # Confirm: save your corrected text for this letter
