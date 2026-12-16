@@ -1,0 +1,133 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "transcription",
+    "title",
+    "document_type",
+    "summary",
+    "sender",
+    "recipients",
+    "date",
+    "people_mentioned",
+    "notable_quotes",
+    "uncertain_spans",
+    "meta"
+  ],
+  "properties": {
+    "transcription": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "document_type": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "sender": {
+      "type": "string"
+    },
+    "recipients": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "date": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "source",
+        "confidence"
+      ],
+      "properties": {
+        "value": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "written",
+            "inferred",
+            "unknown"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        }
+      }
+    },
+    "people_mentioned": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notable_quotes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "uncertain_spans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "reason"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "location",
+        "relationship",
+        "relationship_state",
+        "writer_goals",
+        "handwriting_profile",
+        "suspected_writer"
+      ],
+      "properties": {
+        "location": {
+          "type": "string"
+        },
+        "relationship": {
+          "type": "string"
+        },
+        "relationship_state": {
+          "type": "string"
+        },
+        "writer_goals": {
+          "type": "string"
+        },
+        "handwriting_profile": {
+          "type": "string"
+        },
+        "suspected_writer": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

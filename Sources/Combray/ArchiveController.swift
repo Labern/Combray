@@ -4,15 +4,17 @@ import UniformTypeIdentifiers
 import CombrayCore
 
 /// Which model transcribes. "Automatic" uses the best model your plan allows (Opus, falling back to
-/// Sonnet if your account can't use Opus); the others force a choice.
+/// Sonnet if your account can't use Opus); the others force a choice. "On this Mac" is opt-in and
+/// never calls Claude.
 enum TranscriptionModel: String, CaseIterable, Identifiable {
-    case auto, best, fast
+    case auto, best, fast, onDevice
     var id: String { rawValue }
     var label: String {
         switch self {
         case .auto: return "Automatic"
         case .best: return "Best · Opus"
         case .fast: return "Fast · Sonnet"
+        case .onDevice: return "On this Mac"
         }
     }
     var detail: String {
@@ -20,12 +22,13 @@ enum TranscriptionModel: String, CaseIterable, Identifiable {
         case .auto: return "Opus on a paid plan, Sonnet otherwise"
         case .best: return "Highest quality (needs a paid plan)"
         case .fast: return "Quicker and cheaper, works on any plan"
+        case .onDevice: return "Private and free, no Claude needed — less accurate on difficult handwriting"
         }
     }
     /// The model id to try first.
     var modelID: String {
         switch self {
-        case .fast: return "claude-sonnet-4-6"
+        case .fast, .onDevice: return "claude-sonnet-4-6"
         case .auto, .best: return "claude-opus-4-8"
         }
     }
@@ -437,7 +440,8 @@ final class ArchiveController: ObservableObject {
     }
 
     func transcribe(letterId: String) async {
-        guard Keychain.hasCredential() else {
+        let onDevice = transcriptionModel == .onDevice
+        guard onDevice || Keychain.hasCredential() else {
             errorText = "Sign in to Claude first (or add an API key in Settings)."
             return
         }
@@ -449,7 +453,9 @@ final class ArchiveController: ObservableObject {
         isTranscribing = true
         defer { busy = nil; isTranscribing = false }
         do {
-            let result = try await transcribeWithFallback(urls)
+            let result = onDevice
+                ? try await OnDeviceTranscriber().transcribe(imageURLs: urls)
+                : try await transcribeWithFallback(urls)
             _ = try archive.applyTranscription(result, toLetterId: letterId, resolver: nameResolver)
             tidyPeopleDeterministic()
             backup(letterId)

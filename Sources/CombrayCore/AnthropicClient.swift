@@ -66,6 +66,7 @@ public struct TranscriptionResult: Decodable, Sendable, Hashable {
     public var notable_quotes: [String] = []
     public var meta = Meta()
 
+    public init() {}
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         transcription = (try? c.decode(String.self, forKey: .transcription)) ?? ""
