@@ -1,46 +1,47 @@
 #!/usr/bin/env python3
-"""Build the training set from the downloaded public pages.
-Label per page: the human ground truth (<id>.txt) when the source has one, else Combray's own reading
-(<id>.combray.json from `Combray --transcribe-batch`). Splits ~10% of WRITERS off as the test set.
-Writes ~/combray-train/public-set/data/train.parquet and heldout.jsonl."""
-import json, random
+"""Build the training set from the downloaded public pages (fetch_pages.py output).
+Labels are the sources' human transcriptions. The manifest's `split` decides train vs. test;
+test pages are copied to ~/combray-train/public-heldout/ for the Combray app to read.
+Pages whose label has no line breaks (Belle Greene letters) get a prompt that doesn't ask for them,
+so the model doesn't learn to drop line breaks."""
+import json, shutil
 from pathlib import Path
 from datasets import Dataset, Features, Image as HFImage, Sequence, Value
 from PIL import Image
-from prepare import ASK, LONG_EDGE, example
+from prepare import ASK, LONG_EDGE
 
+ASK_FLOW = ("Transcribe the handwriting in this image exactly, as continuous text. "
+            "Output only the transcribed text — no JSON, no commentary.")
 PUB = Path.home() / "combray-train/public"
 OUT = Path.home() / "combray-train/public-set"
+HELD = Path.home() / "combray-train/public-heldout"
 
 def main():
-    (OUT / "pages").mkdir(parents=True, exist_ok=True); (OUT / "data").mkdir(exist_ok=True)
-    manifest = [json.loads(l) for l in open(PUB / "manifest.jsonl")]
+    for d in (OUT / "pages", OUT / "data", HELD): d.mkdir(parents=True, exist_ok=True)
     rows = []
-    for m in manifest:
-        img = next((p for p in PUB.glob(f"{m['id']}.*") if p.suffix.lower() in (".jpg", ".jpeg", ".png")), None)
-        gt, cb = PUB / f"{m['id']}.txt", PUB / f"{m['id']}.combray.json"
-        combray = json.loads(cb.read_text())["transcription"] if cb.exists() else ""
-        truth = gt.read_text().strip() if gt.exists() else ""
-        if img and (truth or combray):
-            rows.append({**m, "image": str(img), "truth": truth, "combray": combray, "label": truth or combray})
-    writers = sorted({str(r.get("writer") or r["id"]) for r in rows})
-    random.Random(0).shuffle(writers)
-    test_writers = set(writers[: max(1, len(writers) // 10)])
-    train = [r for r in rows if str(r.get("writer") or r["id"]) not in test_writers]
-    held = [r for r in rows if str(r.get("writer") or r["id"]) in test_writers]
+    for m in map(json.loads, open(PUB / "manifest.jsonl")):
+        img, txt = PUB / f"{m['id']}.jpg", PUB / f"{m['id']}.txt"
+        if img.exists() and txt.exists() and txt.read_text().strip():
+            rows.append({**m, "image": str(img), "truth": txt.read_text().strip()})
+    train = [r for r in rows if r["split"] == "train"]
+    held = [r for r in rows if r["split"] != "train"]
     ex = []
     for r in train:
         im = Image.open(r["image"]).convert("RGB"); im.thumbnail((LONG_EDGE, LONG_EDGE))
         p = OUT / "pages" / f"{r['id']}.jpg"; im.save(p, quality=92)
-        ex.append(example([str(p)], r["label"]))
+        ask = ASK if r.get("line_breaks", True) else ASK_FLOW
+        ex.append({"images": [str(p)], "messages": [
+            {"role": "user", "content": [{"type": "image", "text": None}, {"type": "text", "text": ask}]},
+            {"role": "assistant", "content": [{"type": "text", "text": r["truth"]}]}]})
     feats = Features({"images": Sequence(HFImage()),
                       "messages": [{"role": Value("string"),
                                     "content": [{"type": Value("string"), "text": Value("string")}]}]})
     Dataset.from_list(ex, features=feats).to_parquet(str(OUT / "data" / "train.parquet"))
     with open(OUT / "heldout.jsonl", "w") as f:
-        for r in held: f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    print(f"pages: {len(rows)}  train: {len(ex)}  test: {len(held)} (from {len(test_writers)} unseen writers)")
-    print(f"labels: {sum(bool(r['truth']) for r in rows)} human ground truth, {sum(not r['truth'] for r in rows)} Combray readings")
+        for r in held:
+            shutil.copy2(r["image"], HELD / Path(r["image"]).name)
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    print(f"pages: {len(rows)}  train: {len(ex)}  test: {len(held)}")
 
 if __name__ == "__main__":
     main()
