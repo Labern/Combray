@@ -18,7 +18,8 @@
   .result h2 { font:600 18px Georgia, serif; margin:0 0 10px; }
   .cols { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
   .col h3 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--faint); margin:0 0 6px; }
-  .col pre { margin:0; white-space:pre-wrap; font:14px/1.55 Georgia, serif; padding:14px; border:1px solid var(--line); border-radius:10px; min-height:100%; }
+  .col pre { margin:0; white-space:pre-wrap; font:14px/1.55 Georgia, serif; padding:14px; border:1px solid var(--line); border-radius:10px; flex:1; }
+  .col { display:flex; flex-direction:column; }
   .tabs { display:flex; gap:6px; margin-bottom:18px; }
   .tabs button { border-radius:999px; padding:7px 16px; cursor:pointer; }
   .tabs button.on { background:var(--ink); color:var(--bg); border-color:var(--ink); }
@@ -63,7 +64,8 @@
   <label>Model <select id="size"><option value="2b">Qwen3-VL 2B</option><option value="8b">Qwen3-VL 8B</option></select></label>
   <button class="go" id="ab">Run A/B test</button>
   <span class="sep"></span>
-  <button class="go" id="train">Train on my confirmed letters</button>
+  <button class="go" id="trainPublic">Train on many letters</button>
+  <button id="train">Train on my confirmed letters</button>
   <button id="stop">Stop</button>
 </div>
 <div class="status" id="status">Idle.</div>
@@ -88,12 +90,21 @@ async function refresh() {
   $('status').textContent = s.name ? (s.running ? 'Running: ' : 'Last run: ') + s.name : 'Idle.';
   const log = $('log'), atEnd = log.scrollTop + log.clientHeight >= log.scrollHeight - 8;
   log.textContent = s.log.join('\n'); if (atEnd) log.scrollTop = log.scrollHeight;
-  $('ab').disabled = s.running; $('train').disabled = s.running || !all.some(l => l.confirmed);
+  $('ab').disabled = $('trainPublic').disabled = s.running; $('train').disabled = s.running || !all.some(l => l.confirmed);
   if (refresh.wasRunning && !s.running) loadResults(); refresh.wasRunning = s.running;
 }
 async function loadResults() {
-  const rs = await (await fetch('/results')).json();
-  $('results').innerHTML = rs.map(r => {
+  const {summary, items} = await (await fetch('/results')).json();
+  const pct = x => x == null ? '' : ` · ${(x * 100).toFixed(1)}% error`;
+  const head = summary ? `<div class="result"><h2>Unseen writers, ${summary.pages} pages: average error</h2><p>` +
+    Object.entries(summary.avg_error).map(([k, v]) => `<b>${esc(k)}</b> ${(v * 100).toFixed(1)}%`).join(' &nbsp;·&nbsp; ') + '</p></div>' : '';
+  $('results').innerHTML = head + items.map(r => {
+    if (r.columns) {   // many-letters test page: photo + Combray app + trained + base + ground truth
+      const cols = [`<div class="col"><h3>Page</h3><img src="/img?p=${encodeURIComponent(r.image)}" style="width:100%;border-radius:10px"></div>`,
+        ...r.columns.map(c => `<div class="col"><h3>${esc(c.name)}${pct(c.cer)}</h3><pre>${diff(c.text, r.ref)}</pre></div>`),
+        `<div class="col"><h3>${esc(r.refName)}</h3><pre>${esc(r.ref)}</pre></div>`];
+      return `<div class="result"><h2>${esc(r.title)}</h2><div class="cols" style="grid-template-columns:repeat(${cols.length},1fr)">${cols.join('')}</div></div>`;
+    }
     const ref = r.corrected || r.opus;
     return `<div class="result"><h2>Letter ${r.letter} · Opus vs ${esc(r.engine)} · ${r.pages} page(s), ${r.seconds}s locally</h2>
       <div class="cols">
@@ -106,6 +117,7 @@ async function loadResults() {
 const post = url => fetch(url, {method:'POST'}).then(refresh);
 $('ab').onclick = () => post(`/ab?letter=${$('letter').value}&size=${$('size').value}`);
 $('train').onclick = () => post(`/train?size=${$('size').value}`);
+$('trainPublic').onclick = () => post(`/train-public?size=${$('size').value}`);
 $('stop').onclick = () => post('/stop');
 let all = [], cur = null;
 const tab = fix => { $('vFix').hidden = !fix; $('vRun').hidden = fix; $('tFix').classList.toggle('on', fix); $('tRun').classList.toggle('on', !fix); };

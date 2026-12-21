@@ -78,8 +78,15 @@ class H(BaseHTTPRequestHandler):
             return self.send(json.dumps({"name": job["name"], "running": bool(p and p.poll() is None), "log": job["log"][-400:]}))
         if u.path == "/results":
             RESULTS.mkdir(parents=True, exist_ok=True)
-            files = sorted(RESULTS.glob("ab_*.json"), key=lambda f: f.stat().st_mtime, reverse=True)
-            return self.send(json.dumps([json.loads(f.read_text()) for f in files]))
+            files = sorted([*RESULTS.glob("ab_*.json"), *RESULTS.glob("public_[!s]*.json")],
+                           key=lambda f: f.stat().st_mtime, reverse=True)
+            summ = RESULTS / "public_summary.json"
+            return self.send(json.dumps({"summary": json.loads(summ.read_text()) if summ.exists() else None,
+                                         "items": [json.loads(f.read_text()) for f in files]}))
+        if u.path == "/img":   # a downloaded public page, for the side-by-side
+            p = Path(q["p"]).resolve()
+            if not str(p).startswith(str(Path.home() / "combray-train")): return self.send_error(403)
+            return self.send(p.read_bytes(), "image/jpeg")
         self.send_error(404)
     def do_POST(self):
         if not self.local(): return
@@ -98,6 +105,9 @@ class H(BaseHTTPRequestHandler):
                      [sys.executable, "ab.py", "--letter", q["letter"], "--model", MODELS[size]])
         elif u.path == "/train":
             ok = run(f"Train {size.upper()} (export → prepare → train → A/B)", ["./pipeline.sh"],
+                     {"MODEL": MODELS[size + "-train"]})
+        elif u.path == "/train-public":
+            ok = run(f"Train {size.upper()} on many letters, then compare with the Combray app", ["./pipeline_public.sh"],
                      {"MODEL": MODELS[size + "-train"]})
         elif u.path == "/stop" and job["proc"]:
             job["proc"].terminate(); ok = True
