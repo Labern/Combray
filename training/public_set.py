@@ -4,7 +4,7 @@ Labels are the sources' human transcriptions. The manifest's `split` decides tra
 test pages are copied to ~/combray-train/public-heldout/ for the Combray app to read.
 Pages whose label has no line breaks (Belle Greene letters) get a prompt that doesn't ask for them,
 so the model doesn't learn to drop line breaks."""
-import json, shutil
+import json, random, shutil
 from pathlib import Path
 from datasets import Dataset, Features, Image as HFImage, Sequence, Value
 from PIL import Image
@@ -23,6 +23,13 @@ def main():
         img, txt = PUB / f"{m['id']}.jpg", PUB / f"{m['id']}.txt"
         if img.exists() and txt.exists() and txt.read_text().strip():
             rows.append({**m, "image": str(img), "truth": txt.read_text().strip()})
+    # The source's split only holds out GNHK pages, so also hold out ~10% of the Belle Greene letters
+    # (whole letters, never split) — otherwise the test never sees old cursive letters.
+    letters = sorted({r["id"].rsplit("_", 1)[0] for r in rows if r["source"].lower().startswith("belle")})
+    random.Random(0).shuffle(letters)
+    test_letters = set(letters[: max(1, len(letters) // 10)]) if letters else set()
+    for r in rows:
+        if r["id"].rsplit("_", 1)[0] in test_letters: r["split"] = "heldout"
     train = [r for r in rows if r["split"] == "train"]
     held = [r for r in rows if r["split"] != "train"]
     ex = []
