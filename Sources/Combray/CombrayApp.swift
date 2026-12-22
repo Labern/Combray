@@ -35,6 +35,9 @@ struct CombrayApp: App {
             renderScenePNG(scene: scene, to: out, width: w)      // schedules snapshot + exit(0)
             app.run()                                            // manual loop; never returns
         }
+        if let i = args.firstIndex(of: "--transcribe-batch"), i + 1 < args.count {
+            transcribeBatch(dir: URL(fileURLWithPath: args[i + 1]))   // exits when done
+        }
         if args.contains("--serve") {
             runCaptureServerHeadless()
         }
