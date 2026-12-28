@@ -9,7 +9,8 @@ import CombrayCore
 /// It reads the SAME data the native app does — the SQLite index + the `Letters/` folders — so there
 /// is no separate copy and nothing to sync. It runs only while the app is open. "Show on web" opens
 /// `http://localhost:<port>/` in the browser; the server also answers on the Mac's Wi-Fi address, so
-/// a phone on the same network can view the archive too.
+/// a phone on the same network can view the archive too. Both addresses carry a key, new each time
+/// Combray opens; a request without it gets nothing (see `LocalAccess`).
 ///
 /// All state is touched only on `queue`, so it's safe to mark `@unchecked Sendable`.
 final class WebServer: @unchecked Sendable {
@@ -17,6 +18,7 @@ final class WebServer: @unchecked Sendable {
     private let images: ImageStore
     private let queue = DispatchQueue(label: "combray.web")
     private var listener: NWListener?
+    private let access = LocalAccess()
     let port: UInt16 = 8788
 
     init(archive: Archive, images: ImageStore) {
@@ -24,8 +26,8 @@ final class WebServer: @unchecked Sendable {
         self.images = images
     }
 
-    var localURL: String { "http://localhost:\(port)/" }
-    var lanURL: String? { LocalHTTP.wifiIPAddress().map { "http://\($0):\(port)/" } }
+    var localURL: String { "http://localhost:\(port)/?k=\(access.key)" }
+    var lanURL: String? { LocalHTTP.wifiIPAddress().map { "http://\($0):\(port)/?k=\(access.key)" } }
 
     func start() { queue.async { self.startLocked() } }
 
@@ -38,6 +40,7 @@ final class WebServer: @unchecked Sendable {
             l.newConnectionHandler = { [weak self] conn in
                 guard let self else { return }
                 conn.start(queue: self.queue)
+                self.queue.asyncAfter(deadline: .now() + 60) { conn.cancel() }   // nobody holds a line open
                 self.receive(conn, buffer: Data())
             }
             l.start(queue: queue)
@@ -59,34 +62,44 @@ final class WebServer: @unchecked Sendable {
                 self.route(conn, header: header)
                 return
             }
-            if isComplete || error != nil { conn.cancel(); return }
+            if isComplete || error != nil || buf.count > 32_768 { conn.cancel(); return }
             self.receive(conn, buffer: buf)
         }
     }
 
     private func route(_ conn: NWConnection, header: String) {
-        let firstLine = header.split(separator: "\r\n").first.map(String.init) ?? ""
-        let parts = firstLine.split(separator: " ")
-        let path = parts.count > 1 ? String(parts[1]) : "/"
-        let rawPath = path.split(separator: "?", maxSplits: 1).first.map(String.init) ?? "/"
-        let q = LocalHTTP.query(path)
+        guard let request = LocalAccess.Request(header: header), request.method == "GET",
+              LocalAccess.isAddressedHere(request, names: LocalHTTP.ownNames(port: port)) else {
+            refuse(conn); return
+        }
+        if access.hasKey(request) {
+            // Keep the key in a cookie and take it out of the address bar.
+            LocalHTTP.respond(conn, "303 See Other", "text/plain", Data(), extraHeaders:
+                "Location: /\r\nSet-Cookie: combray=\(access.key); Path=/; HttpOnly; SameSite=Lax\r\n")
+            return
+        }
+        guard access.hasCookie(request) else { refuse(conn); return }
 
-        if rawPath == "/" {
+        if request.path == "/" {
             respondHTML(conn, indexHTML())
-        } else if rawPath == "/l", let id = q["id"]?.removingPercentEncoding {
+        } else if request.path == "/l", let id = request.query["id"] {
             respondHTML(conn, letterHTML(id: id))
-        } else if rawPath == "/img", let rel = q["p"]?.removingPercentEncoding {
+        } else if request.path == "/img", let rel = request.query["p"] {
             serveImage(conn, relativePath: rel)
         } else {
             LocalHTTP.respond(conn, "404 Not Found", "text/plain; charset=utf-8", Data("Not found".utf8))
         }
     }
 
+    private func refuse(_ conn: NWConnection) {
+        LocalHTTP.respond(conn, "403 Forbidden", "text/plain; charset=utf-8",
+                          Data("Open the full address shown in Combray, in Settings.".utf8))
+    }
+
     private func serveImage(_ conn: NWConnection, relativePath: String) {
-        // Confine to the archive root — never serve arbitrary files.
-        let root = images.root.standardizedFileURL
-        let target = root.appendingPathComponent(relativePath).standardizedFileURL
-        guard target.path.hasPrefix(root.path), let data = try? Data(contentsOf: target) else {
+        // Only photographs inside Letters/. The folder above holds the database and the Claude sign-in.
+        guard let target = LocalAccess.photo(relativePath, lettersDir: images.lettersDir),
+              let data = try? Data(contentsOf: target) else {
             LocalHTTP.respond(conn, "404 Not Found", "text/plain", Data("no image".utf8)); return
         }
         let type = target.pathExtension.lowercased() == "png" ? "image/png" : "image/jpeg"

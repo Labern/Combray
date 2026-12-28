@@ -7,22 +7,14 @@ import Darwin
 /// address — so the three servers don't each carry their own copy.
 enum LocalHTTP {
     /// Sends a complete HTTP/1.1 response and closes the connection.
-    static func respond(_ conn: NWConnection, _ status: String, _ type: String, _ body: Data) {
-        let head = "HTTP/1.1 \(status)\r\nContent-Type: \(type)\r\nContent-Length: \(body.count)\r\nConnection: close\r\n\r\n"
+    static func respond(_ conn: NWConnection, _ status: String, _ type: String, _ body: Data,
+                        extraHeaders: String = "") {
+        let head = "HTTP/1.1 \(status)\r\nContent-Type: \(type)\r\nContent-Length: \(body.count)\r\n"
+            + "Cache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: no-referrer\r\n"
+            + "X-Frame-Options: DENY\r\n\(extraHeaders)Connection: close\r\n\r\n"
         var out = Data(head.utf8)
         out.append(body)
         conn.send(content: out, completion: .contentProcessed { _ in conn.cancel() })
-    }
-
-    /// Parses the `?a=b&c=d` query out of a request path.
-    static func query(_ path: String) -> [String: String] {
-        guard let q = path.split(separator: "?", maxSplits: 1).dropFirst().first else { return [:] }
-        var out: [String: String] = [:]
-        for pair in q.split(separator: "&") {
-            let kv = pair.split(separator: "=", maxSplits: 1)
-            if kv.count == 2 { out[String(kv[0])] = String(kv[1]) }
-        }
-        return out
     }
 
     /// The `Content-Length` declared in a request header block (0 if absent).
@@ -34,6 +26,11 @@ enum LocalHTTP {
             }
         }
         return 0
+    }
+
+    /// The only addresses this Mac answers to on `port`.
+    static func ownNames(port: UInt16) -> [String] {
+        (["localhost", "127.0.0.1", "[::1]"] + [wifiIPAddress()].compactMap { $0 }).map { "\($0):\(port)" }
     }
 
     /// The Mac's Wi-Fi (en0) IPv4 address, for building a LAN URL a phone on the same network can reach.

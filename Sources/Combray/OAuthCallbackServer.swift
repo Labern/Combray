@@ -18,6 +18,7 @@ final class OAuthCallbackServer: @unchecked Sendable {
             guard self.listener == nil else { return }
             let params = NWParameters.tcp
             params.allowLocalEndpointReuse = true
+            params.requiredInterfaceType = .loopback   // the sign-in comes back from this Mac, never the Wi-Fi
             guard let l = try? NWListener(using: params, on: NWEndpoint.Port(rawValue: self.port)!) else { return }
             l.newConnectionHandler = { [weak self] conn in
                 guard let self else { return }

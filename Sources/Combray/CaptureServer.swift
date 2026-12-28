@@ -1,5 +1,7 @@
 import Foundation
+import ImageIO
 import Network
+import CombrayCore
 
 /// A tiny local web server. The Mac shows a URL/QR; the iPhone opens it on the same Wi-Fi, takes
 /// photos of a letter, and uploads them — they arrive as a new letter. No companion app needed.
@@ -11,6 +13,9 @@ final class CaptureServer: @unchecked Sendable {
     private var batches: [String: [(Int, URL)]] = [:]
     private var statuses: [String: String] = [:]   // batch id -> received|transcribing|saved|done|error
     let port: UInt16 = 8787
+    /// New each time the window opens, and inside the code the iPhone scans: only that phone can send.
+    private var access = LocalAccess()
+    private static let maxUpload = 60_000_000
 
     /// Called (off the main actor) when the server URL becomes available or goes away.
     var onURL: (@Sendable (String?) -> Void)?
@@ -37,6 +42,8 @@ final class CaptureServer: @unchecked Sendable {
 
     private func startLocked() {
         guard listener == nil else { onURL?(currentURL()); return }
+        access = LocalAccess()
+        batches = [:]
         do {
             let params = NWParameters.tcp
             params.allowLocalEndpointReuse = true
@@ -44,6 +51,7 @@ final class CaptureServer: @unchecked Sendable {
             l.newConnectionHandler = { [weak self] conn in
                 guard let self else { return }
                 conn.start(queue: self.queue)
+                self.queue.asyncAfter(deadline: .now() + 240) { conn.cancel() }   // nobody holds a line open
                 self.receive(conn, buffer: Data())
             }
             l.stateUpdateHandler = { [weak self] state in
@@ -59,7 +67,7 @@ final class CaptureServer: @unchecked Sendable {
 
     private func currentURL() -> String? {
         guard let ip = LocalHTTP.wifiIPAddress() else { return nil }
-        return "http://\(ip):\(port)/"
+        return "http://\(ip):\(port)/?k=\(access.key)"
     }
 
     // MARK: - HTTP
@@ -71,14 +79,25 @@ final class CaptureServer: @unchecked Sendable {
             if let data { buf.append(data) }
             if let sep = buf.range(of: Data("\r\n\r\n".utf8)) {
                 let header = String(decoding: buf[buf.startIndex..<sep.lowerBound], as: UTF8.self)
+                // Refuse before reading the body, so a stranger can't fill the Mac's memory either.
+                guard let request = LocalAccess.Request(header: header),
+                      LocalAccess.isAddressedHere(request, names: LocalHTTP.ownNames(port: port)),
+                      access.hasKey(request) else {
+                    LocalHTTP.respond(conn, "403 Forbidden", "text/plain; charset=utf-8",
+                                      Data("Scan the code in Combray again. It changes each time.".utf8))
+                    return
+                }
                 let length = LocalHTTP.contentLength(header)
+                guard (0...Self.maxUpload).contains(length) else { conn.cancel(); return }
                 let bodyStart = sep.upperBound
                 let available = buf.distance(from: bodyStart, to: buf.endIndex)
                 if available >= length {
                     let body = buf.subdata(in: bodyStart..<(bodyStart + length))
-                    self.route(conn, header: header, body: body)
+                    self.route(conn, request: request, body: body)
                     return
                 }
+            } else if buf.count > 32_768 {
+                conn.cancel(); return
             }
             if (isComplete || error != nil) && buffer.isEmpty { conn.cancel(); return }
             if error != nil { conn.cancel(); return }
@@ -86,35 +105,41 @@ final class CaptureServer: @unchecked Sendable {
         }
     }
 
-    private func route(_ conn: NWConnection, header: String, body: Data) {
-        let firstLine = header.split(separator: "\r\n").first.map(String.init) ?? ""
-        let parts = firstLine.split(separator: " ")
-        let method = parts.first.map(String.init) ?? "GET"
-        let path = parts.count > 1 ? String(parts[1]) : "/"
-        let q = LocalHTTP.query(path)
-
-        if method == "GET", path == "/" || path.hasPrefix("/?") {
+    /// Only reached with the right key.
+    private func route(_ conn: NWConnection, request: LocalAccess.Request, body: Data) {
+        if request.method == "GET", request.path == "/" {
             onConnect?()    // the phone opened the capture page
             LocalHTTP.respond(conn, "200 OK", "text/html; charset=utf-8", Data(Self.html.utf8))
-        } else if method == "POST", path.hasPrefix("/upload") {
-            let batch = q["b"] ?? "default"
-            let index = Int(q["i"] ?? "0") ?? 0
+            return
+        }
+        guard let batch = LocalAccess.batch(request.query["b"]) else {
+            LocalHTTP.respond(conn, "400 Bad Request", "text/plain", Data("bad request".utf8)); return
+        }
+        switch (request.method, request.path) {
+        case ("POST", "/upload"):
+            guard let index = LocalAccess.pageIndex(request.query["i"]), Self.isImage(body) else {
+                LocalHTTP.respond(conn, "400 Bad Request", "text/plain", Data("not a photo".utf8)); return
+            }
             saveUpload(batch: batch, index: index, data: body)
             LocalHTTP.respond(conn, "200 OK", "text/plain", Data("ok".utf8))
-        } else if method == "POST", path.hasPrefix("/done") {
-            let batch = q["b"] ?? "default"
+        case ("POST", "/done"):
             let urls = (batches[batch] ?? []).sorted { $0.0 < $1.0 }.map { $0.1 }
             batches[batch] = nil
             statuses[batch] = "received"
             if !urls.isEmpty { onLetter?(batch, urls) }
             LocalHTTP.respond(conn, "200 OK", "text/plain", Data("done".utf8))
-        } else if method == "GET", path.hasPrefix("/status") {
-            let batch = q["b"] ?? "default"
+        case ("GET", "/status"):
             let s = statuses[batch] ?? "none"
             LocalHTTP.respond(conn, "200 OK", "application/json", Data("{\"status\":\"\(s)\"}".utf8))
-        } else {
+        default:
             LocalHTTP.respond(conn, "404 Not Found", "text/plain", Data("not found".utf8))
         }
+    }
+
+    /// Anything macOS can open as a picture, whatever format the phone sends.
+    private static func isImage(_ data: Data) -> Bool {
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil) else { return false }
+        return CGImageSourceGetType(source) != nil && CGImageSourceGetCount(source) > 0
     }
 
     private func saveUpload(batch: String, index: Int, data: Data) {
@@ -201,6 +226,7 @@ final class CaptureServer: @unchecked Sendable {
       </div>
     </div>
     <script>
+      const K=new URLSearchParams(location.search).get('k')||'';
       let files=[];
       const strip=document.getElementById('strip'),send=document.getElementById('send'),
             status=document.getElementById('status'),card=document.querySelector('.card');
@@ -222,13 +248,13 @@ final class CaptureServer: @unchecked Sendable {
       document.getElementById('f').onchange=e=>{for(const file of e.target.files)files.push(file);e.target.value='';render();};
       document.getElementById('clear').onclick=()=>{files=[];render();setStatus('');};
       const labels={received:'Sent ✓ — queued on your Mac',transcribing:'Transcribing…',saved:'Saved ✓ on your Mac',done:'Done ✓ — transcribed',error:'Saved, but transcription failed'};
-      function poll(b){const iv=setInterval(async()=>{try{const r=await fetch('/status?b='+b);const j=await r.json();if(labels[j.status])setStatus(labels[j.status]);if(['done','saved','error'].includes(j.status))clearInterval(iv);}catch(e){}},1500);}
+      function poll(b){const iv=setInterval(async()=>{try{const r=await fetch('/status?k='+K+'&b='+b);const j=await r.json();if(labels[j.status])setStatus(labels[j.status]);if(['done','saved','error'].includes(j.status))clearInterval(iv);}catch(e){}},1500);}
       send.onclick=async()=>{
         if(!files.length){flash('Add a photo first');return;}
         const b='b'+Date.now(),n=files.length;
         for(let i=0;i<n;i++){setStatus('Uploading '+(i+1)+'/'+n+'…');
-          await fetch('/upload?b='+b+'&i='+i,{method:'POST',body:files[i]});}
-        await fetch('/done?b='+b,{method:'POST'});
+          await fetch('/upload?k='+K+'&b='+b+'&i='+i,{method:'POST',body:files[i]});}
+        await fetch('/done?k='+K+'&b='+b,{method:'POST'});
         setStatus('Sent '+n+' photo(s) ✓');files=[];render();poll(b);
       };
       render();
